@@ -92,9 +92,34 @@ class LogOddsStacker:
             np.zeros(design.shape[1]),
             jac=True,
             method="L-BFGS-B",
-            options={"gtol": 1e-9, "ftol": 1e-12, "maxiter": 2000},
+            options={"gtol": 1e-9, "ftol": 1e-12, "maxiter": 2000, "maxls": 100},
         )
-        if not result.success:
+        def stationary(candidate, tolerance=1e-8):
+            if not np.isfinite(candidate.x).all():
+                return False
+            loss, gradient = objective(candidate.x)
+            return np.isfinite(loss) and np.isfinite(gradient).all() and (
+                np.linalg.norm(gradient, ord=np.inf) <= tolerance
+            )
+
+        # BLAS/platform rounding can exhaust a line search near the optimum.
+        # Re-solve the same convex objective with its analytic Hessian rather
+        # than treating a solver status as evidence of successful fitting.
+        if not result.success and not stationary(result):
+            regularizer = np.ones(design.shape[1])
+            if self.fit_intercept:
+                regularizer[-1] = 0
+
+            def hessian(theta):
+                probabilities = _expit(design @ theta)
+                curvature = w * probabilities * (1 - probabilities)
+                return (design.T @ (curvature[:, None] * design)
+                        + self.l2 * np.diag(regularizer)) / w.sum()
+
+            start = result.x if np.isfinite(result.x).all() else np.zeros(design.shape[1])
+            result = minimize(objective, start, jac=True, hess=hessian,
+                              method="trust-exact", options={"gtol": 1e-9, "maxiter": 2000})
+        if not result.success and not stationary(result):
             raise ValueError(f"stacker optimization failed: {result.message}")
         self.coef_ = result.x[: x.shape[1]].copy()
         self.intercept_ = float(result.x[-1]) if self.fit_intercept else 0.0

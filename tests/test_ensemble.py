@@ -117,3 +117,47 @@ def test_other_invalid():
         HedgeWeights(2).update([0.5, 0.5], 2)
     with pytest.raises(ValueError):
         HedgeWeights(2).update([0.5], 1)
+
+
+def test_stacker_recovers_from_line_search_failure_using_analytic_hessian(monkeypatch):
+    from scipy.optimize import OptimizeResult
+    from scipy.optimize import minimize as real_minimize
+
+    import pp.ensemble as module
+
+    rng = np.random.default_rng(91)
+    x = rng.normal(size=(200, 2))
+    y = rng.binomial(1, expit(x[:, 0] - .5 * x[:, 1]))
+    reference = LogOddsStacker().fit(x, y)
+    methods = []
+
+    def minimize(fun, initial, **kwargs):
+        methods.append(kwargs['method'])
+        if len(methods) == 1:
+            return OptimizeResult(success=False, x=np.zeros_like(initial), message='line search')
+        # Compare supplied Hessian with a finite-difference gradient derivative.
+        eps = 1e-5
+        numeric = np.column_stack([
+            (fun(initial + eps * v)[1] - fun(initial - eps * v)[1]) / (2 * eps)
+            for v in np.eye(len(initial))
+        ])
+        np.testing.assert_allclose(kwargs['hess'](initial), numeric, atol=1e-8)
+        return real_minimize(fun, initial, **kwargs)
+
+    monkeypatch.setattr(module, 'minimize', minimize)
+    fit = LogOddsStacker().fit(x, y)
+    assert methods == ['L-BFGS-B', 'trust-exact']
+    np.testing.assert_allclose(fit.predict_proba(x), reference.predict_proba(x), atol=1e-6)
+
+
+def test_stacker_does_not_accept_genuine_nonconvergence(monkeypatch):
+    from scipy.optimize import OptimizeResult
+
+    import pp.ensemble as module
+
+    def failed(fun, initial, **kwargs):
+        return OptimizeResult(success=False, x=np.zeros_like(initial), message='failed')
+
+    monkeypatch.setattr(module, 'minimize', failed)
+    with pytest.raises(ValueError, match='optimization failed'):
+        LogOddsStacker().fit([[-2], [-1], [1], [2]], [0, 0, 1, 1])
