@@ -1,0 +1,43 @@
+{
+  "original_id": 46,
+  "scope": "Monthly headline final-demand PPI using dated lagged energy/intermediate-demand index inputs; not a contemporaneous commodity feed or YoY model",
+  "frozen_before_price_collection": true,
+  "series": {
+    "PPIFIS": "seasonally adjusted headline final demand",
+    "PPIDES": "seasonally adjusted final-demand energy",
+    "WPSID61": "seasonally adjusted processed goods for intermediate demand"
+  },
+  "data_selection": "All published vintage dates from 2015-03-01 through 2026-11-13, observation months 2010-01 through 2026-10. Preserve missing data; no interpolation or latest-revised substitution.",
+  "availability": "Assume dated publisher snapshot available at the following midnight America/New_York. Historic receipt timestamps and advance release-calendar vintages are not authenticated.",
+  "decision": "Noon UTC on previous Monday-Friday business day before explicit contract release date; reject federal-holiday decision dates rather than infer alternative schedule. Require matching source first-release date. Retrospective schedule alignment is a stated limitation.",
+  "labels": "Compute first-release monthly index ratio using previous-month index from the SAME dated first-release snapshot. Propagate half-unit printed precision on numerator and denominator; admit only if both ratio bounds round to same one-decimal headline. Require independent binary market and numeric expiration-label agreement.",
+  "models": [
+    "energy_intermediate_ridge",
+    "headline_ar_control",
+    "last_change_control"
+  ],
+  "features": "Headline monthly percent changes for t-1,t-2,t-3; energy and intermediate-demand monthly percent changes for t-1. Each training vector uses its own pre-release as-of snapshot, never a current-vintage reconstruction. Reject missing or already-public target indices.",
+  "training": "Latest 60 older first-release targets with complete as-of vectors within 84 calendar months, all labels available before decision. Ridge alpha 10 with intercept, unscaled percentage-point inputs. AR control uses headline lags only; last-change control predicts previous headline monthly ratio from the as-of snapshot. Common history gate.",
+  "minimum_training_rows": 60,
+  "training_window_months": 84,
+  "ridge_alpha": 10,
+  "calibration": "Per-model latest 24 earlier prequential forecast errors with first-release labels available before decision; minimum 12. Add mean bias; sample residual standard deviation floor 0.1 percentage points.",
+  "calibration_lookback": 24,
+  "minimum_calibration_errors": 12,
+  "minimum_sigma": 0.1,
+  "probabilities": "Normal residual approximation for monthly headline percent; strict-above one-decimal threshold uses boundary threshold+0.05.",
+  "entry": "First eligible common hourly close from decision+1h through decision+6h, strictly before release and actual close. One strongest side per event only if net modeled edge >=0.05; abstain otherwise without later-price search.",
+  "quote_eligibility": "0 < YES bid <= YES ask < 1; spread <=0.05; positive volume; within actual market lifetime.",
+  "exit": "Hold to settlement",
+  "bankroll": 10000,
+  "event_cash_cap": 100,
+  "max_contracts": 100,
+  "minimum_net_edge": 0.05,
+  "slippage_per_entry": [
+    0,
+    0.01,
+    0.02
+  ],
+  "split": "Chronological first 70% of rule/source-admitted monthly events development, remaining events later evaluation; split before quote/forecast abstention. Four catalog events make this extremely small.",
+  "failure_policy": "Missing source, ambiguous rounding, mismatched rules/outcomes or zero eligible quotes remain explicit exclusions, not zero-profit strategy results."
+}

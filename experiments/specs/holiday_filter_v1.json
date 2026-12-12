@@ -1,0 +1,20 @@
+{
+  "original_id": 54,
+  "scope": "Exploratory holiday-avoidance overlay on fixed exported signals; not order-book or maker-fill alpha",
+  "calendar": "OPM nationwide observed federal employee holidays, excluding DC-only Inauguration Day",
+  "timezone": "America/New_York",
+  "filter": "Skip entries on an observed holiday or the preceding Monday-Friday nonholiday date; do not delay or replace skipped entries",
+  "input_signals": [
+    ["weather_replication_v1", "low:intraday_ridge:lag30m"],
+    ["weather_replication_v1", "forecast_update:lag6h"],
+    ["unemployment_v1", "last_value"],
+    ["cpi_rounding_replay_v2", "cpi_last12_rounded"]
+  ],
+  "models": ["unfiltered_control", "avoid_holiday_and_prior_weekday"],
+  "entry_exit": "Preserve original recorded entry and settlement; no price or signal retuning",
+  "bankroll": 10000,
+  "event_cash_cap": 100,
+  "max_contracts": 100,
+  "slippage_per_entry": [0, 0.01, 0.02],
+  "limitations": ["Underlying signals and periods already explored", "Observed federal employee holiday is not a Kalshi closure or a measured liquidity event", "Skipping signals changes exposure; it does not prove an independent probability edge", "Replays use exported filled baseline orders as the fixed signal cohort; they cannot recover orders absent from original logs"]
+}

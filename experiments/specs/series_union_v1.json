@@ -1,0 +1,22 @@
+{
+  "original_id": 13,
+  "scope": "NBA winner equals union of four exact winning scores under normal best-of-seven completion; not generic overlapping-OR or unconditional arbitrage",
+  "matching": "Explicit same-season unordered team pair and winning team parsed from primary rules; require all four distinct 4-0 through 4-3 exact-score contracts and one winner contract; no outcome-based selection",
+  "directions": {
+    "winner_yes_scores_no": {"sides": ["yes", "no", "no", "no", "no"], "normal_minimum_payout": 4},
+    "winner_no_scores_yes": {"sides": ["no", "yes", "yes", "yes", "yes"], "normal_minimum_payout": 1}
+  },
+  "normal_states": "Eight completed best-of-seven final scores; one winner and at most one exact winning score for each selected team",
+  "exceptions": "Truncated/forfeit official winner without any listed 4-x score; independently determined fractional cancellation/last-fair-price payouts; unverified historical rule versions",
+  "strict_policy": "No entry: payoff equivalence is not established for all documented exception states",
+  "conditional_policy": "Normal-completion diagnostic only: enter first common eligible hourly close for each relation/direction when single-unit rounded generic taker fees plus one-cent buffer per each of five legs leave positive net guaranteed payoff within the restricted normal states",
+  "quote_window": "Whole shared actual lifetime from latest open through earliest close/settlement, hourly closes; never substitute highs/lows or prints for asks",
+  "quote_eligibility": "0 < YES bid <= YES ask < 1, spread at most five cents, positive volume, within leg lifetime",
+  "bankroll": 10000,
+  "event_cash_cap": 100,
+  "max_contracts": 100,
+  "event_grouping": "All relations and directions for one same-season team pair share the event cap",
+  "slippage_per_entry_leg": [0, 0.01, 0.02],
+  "sources": ["https://assets.kalshi.com/contract_terms/NBASERIES.pdf", "https://assets.kalshi.com/contract_terms/SERIESOUTCOME.pdf"],
+  "limitations": ["Current terms are not authenticated original rule vintages", "No atomic five-leg execution or order-book depth proven", "Restricts OR constituents to a disjoint exact-score union; general overlapping OR remains untested", "Shared outcomes and reused NBA catalog are not independent strategy replication"]
+}

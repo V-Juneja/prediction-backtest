@@ -1,0 +1,34 @@
+{
+  "original_id": 45,
+  "scope": "GDPNow live-era archived headline forecast proxy with calibrated prior errors; historical publication snapshots and executable size unverified",
+  "frozen_before_price_replay": true,
+  "decision": "12:00 UTC on the first calendar day following the target quarter; independent of retrospective release scheduling",
+  "forecast_selection": "Latest target-quarter forecast whose assumed next-local-midnight availability is no later than decision",
+  "training": "Latest twenty earlier target quarters with selected forecasts and advance releases available at least one day before current decision; pre-live forecasts excluded; no current-quarter labels",
+  "lookback_quarters": 20,
+  "models": ["gdpnow_bias_corrected", "last_advance_control"],
+  "gdpnow_bias_corrected": "Current selected GDPNow forecast plus mean of twenty prior same-decision forecast errors; sigma is sample standard deviation of those errors",
+  "last_advance_control": "Most recently available advance headline plus mean of twenty prior one-quarter advance changes; sigma is sample standard deviation of those changes; identical training quarters and entry timestamp",
+  "minimum_sigma_percentage_points": 0.5,
+  "rounding": "BEA headline rounded to one decimal; strict-above contract boundary at threshold plus 0.05 percentage points",
+  "entry": "First common eligible hourly quote at least one hour after decision and within seven days; abstain at that timestamp if no qualifying edge; do not search subsequent quotes for profit",
+  "minimum_net_edge": 0.05,
+  "orders": "One best net-edge side per event, hold to settlement",
+  "bankroll": 10000,
+  "event_cash_cap": 100,
+  "max_contracts": 100,
+  "slippage_per_entry": [0, 0.01, 0.02],
+  "split": "First seventy percent of rule-admitted chronological events earlier, remainder later; common split for both models",
+  "input_rejections": [
+    "Require explicit event quarter, numeric primary threshold, Advance Estimate definition, and agreement between rounded official advance and contract settlement labels",
+    "Reject events with unresolved original-rule or fallback-payoff ambiguity",
+    "Resolve known workbook release-date errors only using cited BEA release sources"
+  ],
+  "limitations": [
+    "Dated archive retrieved retrospectively; source does not authenticate original publication snapshots",
+    "Forecast availability assumed at next midnight New York; advance labels available one day after release",
+    "Candle quotes and positive volume do not establish executable quantity",
+    "Generic fee model is not a verified historical schedule",
+    "Small quarterly evaluation sample and broader strategy selection prevent validated profitability claims"
+  ]
+}

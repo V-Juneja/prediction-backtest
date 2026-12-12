@@ -1,0 +1,32 @@
+{
+  "original_id": 69,
+  "scope": "Reconstructed NBA best-of-seven series forecast proxy, 2025 and 2026; original fixture publication and actual result receipt times unverified",
+  "frozen_before_price_replay": true,
+  "contracts": ["KXNBASERIES", "KXNBASERIESSCORE", "KXNBASERIESGAMES", "KXNBASERIESSPREAD"],
+  "model": "Exact recursion over terminal best-of-seven scores; game win probabilities use prior-result-only Elo strengths held fixed for the remaining hypothetical games at each decision",
+  "elo": {"initial": 1500, "k": 18, "home_advantage": 65, "scale": 400, "season_regression": 0.72, "margin_multiplier": "min(2, (abs(margin)+3)^0.65 / (5+0.004*abs(rating_difference)))"},
+  "home_schedule": "First-game home team hosts games 1,2,5,7; other team hosts 3,4,6. Reconstructed fixture assumption for pre-series decisions; observed first-game home team thereafter. Reject neutral sites or conflicting venue order.",
+  "home_schedule_source": "https://pr.nba.com/nba-finals-format-change-2014/",
+  "result_availability": "Conservative assumed scheduled-start plus 36 hours for every game; original final-result timestamps unavailable",
+  "decisions": "Pre-series scheduled first tip minus 24 hours, then after each available result while neither side has won four; all games used in ratings must satisfy the same 36-hour delay",
+  "models": ["updated_elo", "frozen_preseries_elo", "fair_games_control"],
+  "controls": "Frozen control retains pre-series strengths but updates observed series score; fair control uses 0.5 per remaining game and also updates observed score. Shared decision and entry timestamps.",
+  "entry": "First eligible hourly candle at least one hour after decision and within 24 hours; one selected contract side per canonical series per decision, only with at least five cents modeled net edge after generic fees; no later quote fishing",
+  "minimum_net_edge": 0.05,
+  "quote_eligibility_before_first_replay": "Candle close with 0 < YES bid <= YES ask < 1, spread no greater than five cents, positive candle volume, inside market open/close/settlement lifetime and requested decision span; no candle high/low or trade print substituted for an ask",
+  "exit": "Hold to contract settlement",
+  "bankroll": 10000,
+  "event_cash_cap": 100,
+  "max_contracts": 100,
+  "canonical_event": "Season plus unordered team pair shared across all four contract families; aggregate open cash exposure capped at $100",
+  "slippage_per_entry": [0, 0.01, 0.02],
+  "evaluation": "2025 earlier and 2026 later; all 2025 and 2026 samples reused from prior sports research, not independent replication",
+  "limitations": [
+    "Retrospectively retrieved contract rules and reconstructed fixtures",
+    "36-hour result availability is assumed, not verified receipt timing",
+    "Historical game data has previously been used for sports model research",
+    "Exact terminal score recursion assumes independent future game outcomes conditional on fixed as-of strengths and home court",
+    "Cancellation, forfeits and partial payouts require separate rule-version validation; normal binary-completion cases only",
+    "Candles and positive volume do not establish executable quantity or historical fee schedule"
+  ]
+}

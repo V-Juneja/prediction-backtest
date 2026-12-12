@@ -1,0 +1,12 @@
+{
+  "purpose": "Source feasibility only; not a trading strategy or return experiment",
+  "cohort_start": "2026-08-10",
+  "cohort_end": "2026-08-16",
+  "selection": "Every MLB game returned by official daily schedules; all archive versions strictly before retrospective scheduled start",
+  "source": "mlb_pitcher_week_discovery_v1",
+  "max_new_requests_per_invocation": 500,
+  "minimum_free_gib": 24,
+  "qualification": "Coded game state P, returned state time no later than requested, no completed plate appearances or actual pitch events",
+  "transition": "Adjacent qualified archived states with distinct nonmissing probable pitcher IDs for the same side",
+  "limitations": ["Probable assignments do not establish official confirmed starter changes", "Archive retrieval does not establish original public receipt latency or rule out historical corrections", "Retrospective schedule only locates discovery cohort", "No entry quotes, fitted probability model or PnL estimate"]
+}

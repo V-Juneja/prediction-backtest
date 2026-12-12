@@ -1,0 +1,32 @@
+{
+  "original_id": 71,
+  "scope": "Age-weighted state presidential polls with earlier-cycle house effects; equal sample weights because daily publisher tables omit sample sizes and population. No national Electoral College forecast or full sample-weighted rule claim.",
+  "frozen_before_price_collection": true,
+  "sources": "Electoral-vote.com 65 dated September 1-November 4, 2024 presidential-report tables; older FiveThirtyEight 2023 raw-poll ratings file for 2000-2020 presidential calibration. Full original raw bytes and SHA metadata retained.",
+  "poll_availability": "First observable report in the fixed collection window becomes usable at the following midnight America/New_York. Fieldwork end is never used as publication time. Original intraday receipts and retrospective edits unverified.",
+  "universe": "Only Democratic/Republican 2024 state-winner contracts in eight already queried states (AZ,CA,GA,MI,NC,NV,PA,WI). Exclude national presidency, third parties, district-level allocation and unverified payoff definitions.",
+  "decisions": "Daily noon UTC October 22-November 4, 2024 inclusive, before Election Day. Require at least two distinct pollsters in a state with fieldwork ending in preceding 21 days and source availability <=decision.",
+  "aggregation": "At most one latest fieldwork-end observation per canonical pollster/state; if question variants share the latest end date, average their margins. Weight by exp(-ln(2)*age_days/7), where age is days since fieldwork end. All sample weights equal one, including calibration. Correct each margin by its earlier-cycle mean Democratic-margin error shrunk toward zero by n/(n+20). Unknown/ambiguous pollster identity has zero correction; no fuzzy matching.",
+  "house_effects": "Fit only earlier presidential cycles, 2000/2004/2008/2012/2016/2020 as available, with Democratic-vs-Republican candidate rows and fieldwork in the final 21 days. Use actual minus poll margin sign consistently. Pollster aliases explicitly registered before price replay; unsupported aliases remain unmapped.",
+  "calibration": "Build leave-earlier-cycles-only house effects for calibration elections 2008/2012/2016/2020. At each earlier election, aggregate final-21-day polls at election eve, minimum two pollsters per state; residual = actual Democratic margin minus aggregate. Equal state weight within cycle, equal cycle weight. Require >=20 state-cycle residuals and >=3 cycles. Fit overall mean bias; common cycle uncertainty from cycle means and independent state uncertainty from demeaned residuals, each sample SD. Total sigma=max(3 percentage points,sqrt(common_variance+state_variance)). This near-election calibration does not authenticate earlier poll publication timestamps.",
+  "probability": "Normal election-margin approximation with the common-cycle plus state residual variance; P(Dem state win)=CDF((aggregate_margin+prior_bias)/sigma). Shared election exposure cap reflects correlated outcomes; no independent-state win-rate or Sharpe claim.",
+  "controls": [
+    "uncorrected_age_weighted_same_sigma",
+    "house_corrected_age_weighted"
+  ],
+  "entry": "At first eligible hourly close from decision+1h to decision+6h, choose highest net-edge side among quoted admitted state contracts. Require >=0.05 modeled edge after generic fees. At most one candidate order per state in the whole period; no within-window later-price search and no retry of a capital-rejected state order. Each new day may use newly available polls.",
+  "quote_eligibility": "0<YES bid<=YES ask<1, spread<=0.05, positive volume, actual open/close/settlement lifetime. No selection by realized winner.",
+  "bankroll": 10000,
+  "event_cash_cap": 100,
+  "max_contracts": 100,
+  "portfolio_event": "US_PRES_2024_shared_state_cluster",
+  "minimum_net_edge": 0.05,
+  "slippage_per_entry": [
+    0,
+    0.01,
+    0.02
+  ],
+  "exit": "Hold to actual contract settlement.",
+  "evaluation": "One retrospective 2024 election, no independent temporal trading holdout; earlier cycles calibrate uncertainty only. Report trade net, average cost, N, distinct states, one correlated election cluster and slippage. Do not invent a development/later split from states sharing an outcome regime.",
+  "no_data_policy": "Abstain for missing publication-vintage rows, unmatched rules or missing quotes. Do not substitute corrected 538 averages or turn unpriced signals into zero-profit observations."
+}

@@ -1,0 +1,205 @@
+{
+  "generated_at": "2026-12-12T14:41:56.570936+00:00",
+  "strategy": "lower threshold YES + higher threshold NO",
+  "scope": "All archived KXCPI hourly candles; adaptive minute audit of every gross-crossing CPI pair-hour; existing four-hour BTC threshold minute sample on 2026-10-05",
+  "fee_model": "Harness standard taker fee: ceil_cent(0.07*N*p*(1-p)) per leg; multiplier=1 assumed. Conservative cent rounding; original historical series schedules not authenticated.",
+  "primary_quote_filter": "Positive trade volume on both legs during the candle, valid noncrossed interior bid/ask, before close and settlement. Volume is not capacity.",
+  "sizing": "$10,000 initial bankroll, $100/event, maximum 100 equal-unit pairs, one entry per event, hold through both settlements",
+  "fill_evidence": {
+    "historical_orderbook_depth": false,
+    "order_acknowledgements": false,
+    "verified_two_leg_fills": 0,
+    "fill_rate": null,
+    "verified_realized_profit": null,
+    "reason": "Candles contain neither contemporaneous cross-market depth nor order acknowledgements. Volume is not executable size. No funded orders sent."
+  },
+  "limitations": [
+    "Minute closes can be asynchronous or stale; do not establish both legs could fill.",
+    "CPI minute audit is selected using hourly anomalies, not an independent sample.",
+    "No historical rule-version verification; conditional normal resolution/fallback compatibility only.",
+    "No second-level latency, partial-fill or liquidation P&L can be estimated from these candles.",
+    "This sample does not cover all Kalshi contracts or all trading history."
+  ],
+  "hourly": {
+    "eligible_pair_timestamps": 41741,
+    "gross_crossings": 18,
+    "events_checked": 22,
+    "date_range_utc": [
+      "2024-10-24T16:00:00+00:00",
+      "2026-09-11T12:00:00+00:00"
+    ]
+  },
+  "cpi_minute": {
+    "eligible_pair_timestamps": 29,
+    "gross_crossings": 22,
+    "events_checked": 5,
+    "date_range_utc": [
+      "2026-03-09T21:13:00+00:00",
+      "2026-07-22T05:18:00+00:00"
+    ]
+  },
+  "btc_minute": {
+    "eligible_pair_timestamps": 5868,
+    "gross_crossings": 0,
+    "events_checked": 4,
+    "date_range_utc": [
+      "2026-10-05T09:01:00+00:00",
+      "2026-10-05T21:58:00+00:00"
+    ]
+  },
+  "conditional_replays": {
+    "cpi_hourly": {
+      "0": {
+        "status": "CONDITIONAL_ON_BOTH_LEGS_FILLING",
+        "summary": {
+          "net": 0.27999999999883585,
+          "roi": 0.001401962747846849,
+          "cost": 199.72000000000003,
+          "trades": 2,
+          "events": 2,
+          "max_realized_drawdown": 0.0,
+          "skipped": 0
+        }
+      },
+      "0.01": {
+        "status": "CONDITIONAL_ON_BOTH_LEGS_FILLING",
+        "summary": {
+          "net": 0,
+          "roi": 0,
+          "cost": 0,
+          "trades": 0,
+          "events": 0,
+          "max_realized_drawdown": 0.0,
+          "skipped": 0
+        }
+      },
+      "0.02": {
+        "status": "CONDITIONAL_ON_BOTH_LEGS_FILLING",
+        "summary": {
+          "net": 0,
+          "roi": 0,
+          "cost": 0,
+          "trades": 0,
+          "events": 0,
+          "max_realized_drawdown": 0.0,
+          "skipped": 0
+        }
+      },
+      "double_fees": {
+        "status": "CONDITIONAL_ON_BOTH_LEGS_FILLING",
+        "summary": {
+          "net": 0.17000000000007276,
+          "roi": 0.00170289492136634,
+          "cost": 99.83,
+          "trades": 1,
+          "events": 1,
+          "max_realized_drawdown": 0.0,
+          "skipped": 0
+        }
+      }
+    },
+    "cpi_minute": {
+      "0": {
+        "status": "CONDITIONAL_ON_BOTH_LEGS_FILLING",
+        "summary": {
+          "net": 0.13999999999941792,
+          "roi": 0.001401962747846849,
+          "cost": 99.86000000000001,
+          "trades": 1,
+          "events": 1,
+          "max_realized_drawdown": 0.0,
+          "skipped": 0
+        }
+      },
+      "0.01": {
+        "status": "CONDITIONAL_ON_BOTH_LEGS_FILLING",
+        "summary": {
+          "net": 0,
+          "roi": 0,
+          "cost": 0,
+          "trades": 0,
+          "events": 0,
+          "max_realized_drawdown": 0.0,
+          "skipped": 0
+        }
+      },
+      "0.02": {
+        "status": "CONDITIONAL_ON_BOTH_LEGS_FILLING",
+        "summary": {
+          "net": 0,
+          "roi": 0,
+          "cost": 0,
+          "trades": 0,
+          "events": 0,
+          "max_realized_drawdown": 0.0,
+          "skipped": 0
+        }
+      },
+      "double_fees": {
+        "status": "CONDITIONAL_ON_BOTH_LEGS_FILLING",
+        "summary": {
+          "net": 0.17000000000007276,
+          "roi": 0.00170289492136634,
+          "cost": 99.83,
+          "trades": 1,
+          "events": 1,
+          "max_realized_drawdown": 0.0,
+          "skipped": 0
+        }
+      }
+    },
+    "btc_minute": {
+      "0": {
+        "status": "CONDITIONAL_ON_BOTH_LEGS_FILLING",
+        "summary": {
+          "net": 0,
+          "roi": 0,
+          "cost": 0,
+          "trades": 0,
+          "events": 0,
+          "max_realized_drawdown": 0.0,
+          "skipped": 0
+        }
+      },
+      "0.01": {
+        "status": "CONDITIONAL_ON_BOTH_LEGS_FILLING",
+        "summary": {
+          "net": 0,
+          "roi": 0,
+          "cost": 0,
+          "trades": 0,
+          "events": 0,
+          "max_realized_drawdown": 0.0,
+          "skipped": 0
+        }
+      },
+      "0.02": {
+        "status": "CONDITIONAL_ON_BOTH_LEGS_FILLING",
+        "summary": {
+          "net": 0,
+          "roi": 0,
+          "cost": 0,
+          "trades": 0,
+          "events": 0,
+          "max_realized_drawdown": 0.0,
+          "skipped": 0
+        }
+      },
+      "double_fees": {
+        "status": "CONDITIONAL_ON_BOTH_LEGS_FILLING",
+        "summary": {
+          "net": 0,
+          "roi": 0,
+          "cost": 0,
+          "trades": 0,
+          "events": 0,
+          "max_realized_drawdown": 0.0,
+          "skipped": 0
+        }
+      }
+    }
+  },
+  "raw_response_count": 429,
+  "input_hash_list_sha256": "a07aaecf520a53d627b83551883d75658cf5933bd34e81509aea53a67d49e570",
+  "independent_reproduction": "Requires non-redistributed local raw archive and BTC selection artifacts; public repo alone cannot reproduce historical counts."
+}

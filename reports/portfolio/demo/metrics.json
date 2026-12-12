@@ -1,0 +1,65 @@
+{
+  "data_kind": "SYNTHETIC_ENGINEERING_DEMO",
+  "seed": 42,
+  "requested_contracts": 600,
+  "snapshots": 600,
+  "common_test_rows": 493,
+  "bootstrap_repetitions": 500,
+  "prediction_sha256": "bfb1349e227f08c35b4c99327d06d888443906bde1fc060c308fdb4cf6e67727",
+  "test_start_utc": "2024-04-01T11:00:00+00:00",
+  "test_end_utc": "2025-06-28T09:00:00+00:00",
+  "protocol": "Fresh models per monthly fold; training labels resolved strictly before fold start; one 24h snapshot per contract; matched test rows; whole scheduled-close week/event bootstrap.",
+  "metrics": [
+    {
+      "model": "market",
+      "log_loss": 0.5777879879969392,
+      "brier": 0.19797498353015852,
+      "test_rows": 493,
+      "folds": 15,
+      "paired_log_loss_vs_market": {
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "p_one_sided": 1.0,
+        "n": 493,
+        "n_blocks": 65
+      }
+    },
+    {
+      "model": "base_rate",
+      "log_loss": 0.5813086985658249,
+      "brier": 0.19946746677349056,
+      "test_rows": 493,
+      "folds": 15,
+      "paired_log_loss_vs_market": {
+        "mean_diff": 0.003520710568885624,
+        "ci_lo": -0.008708686936086606,
+        "ci_hi": 0.015015940285854398,
+        "p_one_sided": 0.7425149700598802,
+        "n": 493,
+        "n_blocks": 65
+      }
+    },
+    {
+      "model": "logistic_recalibration",
+      "log_loss": 0.5887920229397928,
+      "brier": 0.2024040328317314,
+      "test_rows": 493,
+      "folds": 15,
+      "paired_log_loss_vs_market": {
+        "mean_diff": 0.011004034942853555,
+        "ci_lo": 0.0019165146576340393,
+        "ci_hi": 0.0197772750479418,
+        "p_one_sided": 0.9920159680638723,
+        "n": 493,
+        "n_blocks": 65
+      }
+    }
+  ],
+  "limitations": [
+    "Synthetic generator has deliberately distorted probabilities; performance is not evidence of real-market alpha.",
+    "Expanding-window development evaluation; no final research holdout is opened.",
+    "Intervals are exploratory and conditional on the chosen generator/models; no multiple-model winner claim.",
+    "No fees, fills, trading or dollar profit inferred from probability scores."
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "original_id": 48,
+  "scope": "Exploratory first-release weekly claims calendar model, with trailing-four-release control",
+  "decision": "12:00 UTC on the day before the contract-ticker release date, treated as scheduled; original schedule vintages unverified",
+  "entry": "Exact 13:00 UTC on decision day; no later quote search",
+  "training_source": "DOL archived PDF first-page advance seasonally adjusted initial-claims headline, with 24-hour assumed publication availability lag; not revised tables",
+  "minimum_train_examples": 30,
+  "minimum_prequential_calibration_errors": 20,
+  "models": [
+    "calendar_ridge",
+    "trailing4_control",
+    "autoregressive_ridge_control"
+  ],
+  "features": [
+    "latest_claims_thousands",
+    "trailing4_mean_thousands",
+    "latest_minus_previous_thousands",
+    "target_week_observed_holiday",
+    "prior_week_observed_holiday",
+    "wednesday_release"
+  ],
+  "ridge_alpha": 10,
+  "feature_scaling": "StandardScaler fit on older available examples only",
+  "control": "Mean of four latest available first prints; same cohort, entry and residual-calibration burn-in",
+  "history_continuity": "Four most recent available weekly targets must be consecutive, and current target must be one week later; otherwise abstain",
+  "probability": "Gaussian with mean corrected by earlier prequential error mean and sigma from earlier prequential errors, floored at 10000 claims; at-least threshold uses 500-claim rounding boundary",
+  "minimum_net_edge": 0.05,
+  "orders": "Best modeled net edge among exact-entry eligible sides, one order per weekly event, hold to settlement",
+  "bankroll": 10000,
+  "event_cash_cap": 100,
+  "max_contracts": 100,
+  "slippage_per_entry": [
+    0,
+    0.01,
+    0.02
+  ],
+  "split": "First 70 percent of all rule-admitted catalog events earlier, remaining events later; common split and prediction cohort for both models",
+  "limitations": [
+    "Original PDF publication receipt and original contract schedule metadata are not independently verified",
+    "Only direct headline-vintage labels that agree with contract rule target and binary results are admitted",
+    "Missing PDF/error/target conflicts remain explicit exclusions",
+    "Generic fee model and candle fills are hypothetical",
+    "Short archive and few holiday releases; no independent confirmation"
+  ],
+  "autoregressive_control": "Same alpha-10 standardized Ridge fitted to the first three lag-level/change features only; excludes holiday and release-weekday features",
+  "input_audit_amendment": "Before first replay results, added matched autoregressive Ridge control to isolate calendar features from autoregression"
+}

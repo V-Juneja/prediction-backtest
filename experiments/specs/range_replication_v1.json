@@ -1,0 +1,20 @@
+{
+  "original_id": 6,
+  "scope": "Boundary-safe BTC range/threshold payoff-dominance screen; candle quotes are not execution proof",
+  "catalog_source": "Verified compact catalog pointers, KXBTC and KXBTCD",
+  "target_date": "2026-10-05",
+  "target_hours_local": [0, 6, 12, 18],
+  "selection": "Twenty range strikes nearest each full listed range ladder median, fixed before quote collection; no settlement values used",
+  "thresholds": "Closest greater-than threshold at or below range lower bound, and closest greater-than threshold at or above range upper bound, with identical definition signature",
+  "identity_signature": ["parsed Bitcoin BRTI 60-second average template and named close time", "rules_secondary", "market_type", "expected_expiration_time", "latest_expiration_time", "occurrence_datetime", "notional_value_dollars", "early_close_condition", "settlement_bounds_type", "settlement_timer_seconds"],
+  "bundles": ["range YES + lower-threshold NO + upper-threshold YES", "range NO + lower-threshold YES + upper-threshold NO"],
+  "payoff_proof": "Decimal arithmetic at every boundary and open interval across nonnegative real prices, plus common no-data/all-NO state; do not presume cent-rounded underlying",
+  "quote_window": "Four hours before named close through one hour before close; hourly common positive-volume quotes, spread at most five cents",
+  "entry": "First common quote where minimum scenario payout exceeds all asks plus generic fees plus one-cent buffer per leg",
+  "orders": "One bundle per relation and direction, with shared underlying-time event cap; hold to latest leg settlement",
+  "bankroll": 10000,
+  "event_cash_cap": 100,
+  "max_contracts": 100,
+  "slippage_per_entry_leg": [0, 0.01, 0.02],
+  "limitations": ["Four selected underlying times and twenty central ranges per time, not all historical BTC books", "Final metadata cannot authenticate original rule versions", "Hourly common closes do not establish simultaneous displayed liquidity or atomic multi-leg fills", "Generic fees are not a verified historical fee schedule", "Payoff guarantees are conditional on exact contract definitions and normal/fallback rules being honored"]
+}

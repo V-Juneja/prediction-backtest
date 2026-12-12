@@ -1,0 +1,412 @@
+{
+  "scope": "Executable experiment rules or explicitly unimplemented research blueprints; not 100 profitable recommendations",
+  "unsupported_rule_defaults": {
+    "training": "At least thirty earlier resolved events for fitted probability models unless a named strategy spec overrides this; never train on current or future outcomes",
+    "cost": "Include rounded generic taker fees, compare zero/one/two-cent per-leg entry stress",
+    "size": "Up to 100 units and $100 committed per event, $10,000 cash-funded bankroll, unless a registered queue/depth experiment explicitly differs",
+    "availability": "Original publication times and required source vintages must be audited before a historical claim",
+    "exit": "Hold to settlement unless a timed exit or quoting/cancellation policy is explicit"
+  },
+  "rules": [
+    {
+      "id": 1,
+      "rule": "Buy equal YES and NO units in the same binary contract only if both asks, rounded fees and a 1-cent-per-leg buffer total less than $1; hold both to settlement."
+    },
+    {
+      "id": 2,
+      "rule": "Verify a mutually exclusive exhaustive partition; buy equal YES units in every bracket only if aggregate asks, fees and a 1-cent-per-leg buffer cost less than the $1 basket payout."
+    },
+    {
+      "id": 3,
+      "rule": "For an exhaustive n-bracket partition, buy equal NO units in every bracket only if total asks, fees and a 1-cent-per-leg buffer are below the guaranteed n-minus-one-dollar payout."
+    },
+    {
+      "id": 4,
+      "rule": "For same-release nested thresholds, buy YES on the easier threshold and NO on the harder threshold if acquisition cost including fees and a 1-cent-per-leg buffer is below $1."
+    },
+    {
+      "id": 5,
+      "rule": "For the same underlying event with nested deadlines, buy YES on the later deadline and NO on the earlier deadline only if verified minimum payout exceeds total cost including fees and buffer."
+    },
+    {
+      "id": 6,
+      "rule": "Match the same underlying source, time and fallback definitions; prove each candidate bundle minimum over every continuous-price interval and exact boundary, without presuming cent rounding. For a range [L,U], a strict lower threshold a<L and upper threshold b>=U, buy range NO plus lower-threshold YES plus upper-threshold NO only if asks, fees and one-cent-per-leg buffers cost less than the certified $2 minimum payout. Reject unsafe reverse identities."
+    },
+    {
+      "id": 7,
+      "rule": "Prove adjacent nonoverlapping brackets exactly form a separately listed union. Buy YES in each bracket plus NO in the union only below their guaranteed $1 payout after fees and buffer. The implemented complete-basket screen is a subset proxy, not a separate union-contract replay."
+    },
+    {
+      "id": 8,
+      "rule": "Prove event A implies B from full settlement definitions. Buy YES B and NO A only below the $1 minimum payout after fees and buffer; reject unsupported AND-parent pricing from trade prints."
+    },
+    {
+      "id": 9,
+      "rule": "Match settlement definitions across venues, then buy opposite binary sides only when synchronized acquisition costs plus both venues fees, transfer costs and a 2-cent total execution buffer are below $1."
+    },
+    {
+      "id": 10,
+      "rule": "For exact duplicate binary payoff definitions, buy YES in one and NO in the other only when simultaneous costs plus fees and a 1-cent-per-leg buffer are below $1."
+    },
+    {
+      "id": 11,
+      "rule": "Prove winning a specified competition implies qualifying under both contracts rules. Buy YES qualification plus NO winner only when total cost including fees and buffer is below $1."
+    },
+    {
+      "id": 12,
+      "rule": "Enumerate seats and official control/tie rules. Buy a portfolio paying at least $1 under every allowed majority/control scenario only when synchronized asks, fees and buffer cost less than $1."
+    },
+    {
+      "id": 13,
+      "rule": "Verify the OR event equals the union of its constituents. Enumerate overlapping outcomes and buy a payoff-dominant portfolio only if its minimum scenario payout exceeds asks, fees and buffer."
+    },
+    {
+      "id": 14,
+      "rule": "For verified mutually exclusive events A and B, buy NO A and NO B when total asks plus fees and a 1-cent-per-leg buffer are below their $1 minimum combined payout."
+    },
+    {
+      "id": 15,
+      "rule": "Encode verified settlement scenarios in a payoff matrix; solve bounded nonnegative YES/NO holdings that pay at least $1 in every scenario and enter only below $1 including rounded fees and buffer."
+    },
+    {
+      "id": 16,
+      "rule": "At an eligible quote, post a buy limit one cent below the current ask for five minutes, cancel if unfilled, and hold actual queue-replayed fills to settlement; compare with immediate taker entry on the same signals."
+    },
+    {
+      "id": 17,
+      "rule": "On a spread of at least three cents, post a one-cent improvement to the best bid for five minutes only when independent fair value exceeds limit plus fees by five cents; replay queue and cancellations before counting fills."
+    },
+    {
+      "id": 18,
+      "rule": "For each independently generated signal, consume displayed ask levels in order until modeled edge after each levels fees falls below five cents, stopping at $100 event exposure; compare with fixed-size entry using identical signals."
+    },
+    {
+      "id": 19,
+      "rule": "Split an independently generated 100-unit signal into four equal child orders one minute apart, cancel remaining children after a two-cent adverse move, and compare actual fills and net cost with immediate entry."
+    },
+    {
+      "id": 20,
+      "rule": "Using a calibrated external fair value, quote both sides one cent around fair value with five-minute expiries, at most $100 inventory cost; replay queue, fills, cancellations, inventory and adverse selection."
+    },
+    {
+      "id": 21,
+      "rule": "Apply the same market-making rule but shift both quotes away from the held side by one cent per $25 inventory cost, with a four-cent maximum skew; compare on the identical message stream."
+    },
+    {
+      "id": 22,
+      "rule": "Cancel all resting orders five minutes before a preannounced release and resume five minutes after verified publication; compare fills and PnL against the same unpaused quoting policy with cancellation latency."
+    },
+    {
+      "id": 23,
+      "rule": "When a verified public release changes calibrated fair value by at least ten cents, cross only an observed stale ask that leaves five cents after fees and measured feed/order latency; never treat a trade print as an ask."
+    },
+    {
+      "id": 24,
+      "rule": "After twelve consecutive hourly observations, if spread doubles to at least two cents while midpoint changes at most half a cent, buy the lower-priced side at next hourly ask and exit one hour later at bid; one trade per contract."
+    },
+    {
+      "id": 25,
+      "rule": "Run the same inventory-limited quoting policy with and without historical liquidity-program participation; count only actually eligible rewards and queue-replayed fills, and include fees and adverse selection."
+    },
+    {
+      "id": 26,
+      "rule": "Average exact prior-day GFS and NAM target-day high forecasts, calibrate errors on at least thirty older settled days, and buy the best bracket side with five cents modeled net edge at fixed six-/twelve-hour availability lag plus one hour."
+    },
+    {
+      "id": 27,
+      "rule": "Correct the exact GFS target-day high by mean error from older settled station-matched days, estimate prior residual variance, and buy the best bracket side only with five cents net edge at the fixed decision and delayed entry."
+    },
+    {
+      "id": 28,
+      "rule": "At noon New York time, fit the fixed standardized ridge using earlier resolved high temperatures, exact GFS and station observations lagged thirty minutes; buy the best five-cent-edge bracket side one hour later and settle."
+    },
+    {
+      "id": 29,
+      "rule": "At 06:00 New York time, fit the fixed ridge using earlier resolved minimum temperatures and station/forecast features lagged thirty minutes; at 07:00 buy the best bracket side with five cents net modeled edge and hold to settlement."
+    },
+    {
+      "id": 30,
+      "rule": "Integrate a prior-settled forecast-error distribution over each exact contractual temperature bracket, then buy the best side with five cents net edge at the fixed forecast decision plus one hour; do not use eventual winning brackets as inputs."
+    },
+    {
+      "id": 31,
+      "rule": "Compare otherwise identical weather probabilities with and without half-degree integer-rounding boundaries; use the same forecasts, decision times, five-cent edge and caps, and report this as a boundary sensitivity rather than independent alpha."
+    },
+    {
+      "id": 32,
+      "rule": "At 06:00 local time, calibrate an exact-issued precipitation-ensemble fraction exceeding the contractual rain threshold on older settled dates; buy the best side at 07:00 only if net edge is five cents."
+    },
+    {
+      "id": 33,
+      "rule": "At 06:00 local time, calibrate the full issued quantitative precipitation distribution against older same-station contractual totals, integrate over each rain-amount bracket, and buy a five-cent-edge side one hour later."
+    },
+    {
+      "id": 34,
+      "rule": "At noon local time the day before the target, combine issued snowfall ensemble members with an older-event snow-to-liquid calibration, integrate exact snow thresholds and buy only five-cent net edges one hour later."
+    },
+    {
+      "id": 35,
+      "rule": "At 06:00 local time, use issued gust/wind ensemble probabilities matched to contractual measurement height, averaging interval and station, calibrate on earlier events, and buy five-cent net edges at 07:00."
+    },
+    {
+      "id": 36,
+      "rule": "If target-day 00Z GFS high changes at least 2 F from prior-day 12Z, calibrate its older settled errors and buy the best five-cent net edge at 07:00 UTC under a six-hour assumed availability lag; compare old-forecast control at identical times and a twelve-hour lag sensitivity."
+    },
+    {
+      "id": 37,
+      "rule": "Regress older squared forecast errors on squared GFS/NAM disagreement, impose a one-degree variance floor, and use the resulting distribution for the same fixed-entry five-cent-edge bracket rule; compare with constant variance."
+    },
+    {
+      "id": 38,
+      "rule": "Choose a forecast/1991-2020-normal blend weight from a fixed five-value grid using earlier errors only, calibrate older prequential errors, then buy the best five-cent-edge side at the registered intraday entry."
+    },
+    {
+      "id": 39,
+      "rule": "Condition older observation-to-final-temperature gaps on the current lagged wind regime, requiring twenty older same-regime days, and buy the best five-cent net edge one hour after the fixed intraday decision."
+    },
+    {
+      "id": 40,
+      "rule": "At 06:00 local time, add older official-minimum minus same-time observed-minimum gaps to the current observed minimum; integrate bracket probabilities and buy the best five-cent net edge at 07:00, with thirty-minute observation lag."
+    },
+    {
+      "id": 41,
+      "rule": "Before CPI publication, aggregate independently timestamped component nowcasts using then-current expenditure weights and a prior-release error model; enter one hour after the registered forecast cutoff only for five cents net edge."
+    },
+    {
+      "id": 42,
+      "rule": "At noon UTC on the first day following the CPI target month, estimate a distribution from six/twelve older settled monthly values, compare rounded and unrounded threshold probabilities, and use first eligible delayed quote within seven days."
+    },
+    {
+      "id": 43,
+      "rule": "One business day before the payroll release, combine timestamped economist consensus and earlier consensus-error distribution; buy a threshold side only if net edge is five cents at the next available hourly quote before release."
+    },
+    {
+      "id": 44,
+      "rule": "At noon UTC on the first day after the target month, forecast unemployment using the latest settled rate and change volatility from thirteen consecutive settled months, floor sigma at 0.1 percentage points, then use the first eligible quote after one hour within seven days; abstain without a five-cent edge."
+    },
+    {
+      "id": 45,
+      "rule": "One business day before the advance GDP release, fit only original-release component vintages and a fixed nowcast model, integrate exact annualized-growth thresholds, and buy five-cent net edges before the publication cutoff."
+    },
+    {
+      "id": 46,
+      "rule": "One business day before PPI publication, combine timestamped energy/intermediate-price inputs in a model fit to earlier first releases, estimate residual uncertainty, and buy five-cent net edges at a fixed delayed entry."
+    },
+    {
+      "id": 47,
+      "rule": "One business day before retail-sales publication, fit earlier first releases to timestamped card/auto/fuel inputs available at that cutoff, forecast release uncertainty, and buy five-cent net edges at the next hourly quote."
+    },
+    {
+      "id": 48,
+      "rule": "At 12:00 UTC the day before the scheduled claims release, fit earlier initial-claims first prints with holiday/release-calendar indicators, compare with a trailing-four-release control, and buy five-cent net edges at 13:00 UTC."
+    },
+    {
+      "id": 49,
+      "rule": "Before a year-over-year inflation release, combine eleven already published monthly index changes with the current month nowcast and the exact year-ago index base; model rounding/release uncertainty and buy five-cent net edges."
+    },
+    {
+      "id": 50,
+      "rule": "At a fixed 24-hour pre-FOMC cutoff, infer a target-rate distribution from timestamped futures/OIS with contract mechanics and risk-premium assumptions made explicit; buy only Kalshi sides leaving five cents net modeled edge."
+    },
+    {
+      "id": 51,
+      "rule": "At a fixed daily noon UTC cutoff, infer a joint sequence of meeting-rate outcomes from available futures/OIS, price path-dependent Fed contracts under that joint model and buy five-cent net edges; do not multiply marginal probabilities as if independent."
+    },
+    {
+      "id": 52,
+      "rule": "After a verified economic release, update a pre-fitted linked-market model using the first public print, wait the measured feed latency, then cross only a contemporaneously observed lagging quote leaving five cents after fees."
+    },
+    {
+      "id": 53,
+      "rule": "One business day before release, estimate uncertainty from timestamped forecaster dispersion plus older realized consensus errors, compare with a mean-consensus-only model, and buy only five-cent net edges at the same fixed entry."
+    },
+    {
+      "id": 54,
+      "rule": "Use a fixed holiday-liquidity filter on an otherwise unchanged signal policy: abstain on a nationwide observed federal employee holiday and the preceding Monday-Friday nonholiday date, then compare cash-funded PnL and spread/volume at the same candidate entries with the unfiltered policy. This is an exposure/filter test, not maker-fill evidence."
+    },
+    {
+      "id": 55,
+      "rule": "Before a revision announcement, forecast revision size using only timestamped prior releases and revision histories that were already public; price a contract only if its rules actually settle on that revision and modeled net edge reaches five cents."
+    },
+    {
+      "id": 56,
+      "rule": "At a fixed six-hour pregame cutoff, remove bookmaker margin from timestamped two-sided odds for the identical game definition; buy Kalshi only when independent fair probability exceeds ask plus fees by five cents at next hourly quote."
+    },
+    {
+      "id": 57,
+      "rule": "At the same six-hour cutoff, take the median no-vig probability across at least three independent timestamped books and compare with a single-book control; buy five-cent net edges at next hourly quote."
+    },
+    {
+      "id": 58,
+      "rule": "On an official timestamped lineup change, update a prior-fitted player-strength game model, wait one full available quote interval, and buy only a contemporaneous five-cent net edge before game start."
+    },
+    {
+      "id": 59,
+      "rule": "On a timestamped official injury-status change, update a pre-fitted player-impact model and enter on the next quote only for five cents net edge. Existing pregame injury-input replay is a partial proxy and cannot validate change-trigger execution."
+    },
+    {
+      "id": 60,
+      "rule": "After an officially confirmed starting-pitcher change, recompute a prior-fitted pitcher/bullpen game probability, wait the recorded feed delay, and buy five-cent net edges in a same-definition baseball game contract."
+    },
+    {
+      "id": 61,
+      "rule": "After an officially confirmed starting-goalie change, update a prior-fitted goalie/team model, wait the recorded feed delay, and buy five-cent net edges before puck drop."
+    },
+    {
+      "id": 62,
+      "rule": "At the registered pregame cutoff, fit game probability to older resolved games using Elo plus pregame rest/travel features; enter one hour later only for five cents net edge and compare with Elo-only on identical events."
+    },
+    {
+      "id": 63,
+      "rule": "At a six-hour pregame cutoff for an outdoor sport, add issued venue weather and park-specific effects to a model trained on earlier games; buy five-cent net edges at next hourly quote and compare with the same model without weather."
+    },
+    {
+      "id": 64,
+      "rule": "Before each tournament round, simulate the official bracket using prior-fitted team strength and known advancement/tie rules, price progression outcomes and buy five-cent net edges before the next games begin."
+    },
+    {
+      "id": 65,
+      "rule": "After a verified completed game updates championship paths, recompute championship probability using a prior-fitted bracket/series model, enter on the next observed quote only with five cents net edge and no future roster inputs."
+    },
+    {
+      "id": 66,
+      "rule": "At a verified in-play state update, use a pre-fitted score/time/possession win model and wait measured data/order latency; cross only live quotes with five cents net edge and complete synchronized state records."
+    },
+    {
+      "id": 67,
+      "rule": "At a fixed one-hour pregame cutoff, forecast a player-stat distribution from timestamped expected minutes/role and older per-minute rates; buy exact-definition prop thresholds only with five cents net edge."
+    },
+    {
+      "id": 68,
+      "rule": "Compare sportsbook regulation-only and overtime-included outcomes only after mapping their different payoff rules through an independently calibrated overtime model; buy a genuine five-cent net edge, never a falsely matched quote."
+    },
+    {
+      "id": 69,
+      "rule": "At a fixed pre-series cutoff and after each verified final game, simulate remaining games with prior-fitted strengths/home advantage, price exact series outcomes and buy five-cent net edges at the next delayed quote."
+    },
+    {
+      "id": 70,
+      "rule": "At a fixed six-hour pregame cutoff, fit a calibration correction to timestamped public-betting fractions using earlier settled games only; compare with no-vig odds control and buy only five-cent net edges."
+    },
+    {
+      "id": 71,
+      "rule": "At daily noon UTC, aggregate only polls published before the cutoff with pre-fixed time/sample/house-effect weights, simulate election uncertainty using earlier-cycle calibration and buy five-cent net edges at next hourly quote."
+    },
+    {
+      "id": 72,
+      "rule": "At daily noon UTC, combine the as-of poll aggregate with a fundamentals model fit only to previous elections and released economic vintages; compare with polls-only and buy five-cent net edges at the same delayed entry."
+    },
+    {
+      "id": 73,
+      "rule": "At daily noon UTC, fit correlated national/state swings from past elections and available polls, price state and national outcomes jointly and buy five-cent net edges without treating state races as independent."
+    },
+    {
+      "id": 74,
+      "rule": "At daily noon UTC, simulate Senate seats under a correlated state-race model and exact control/tie rules using only published polls/fundamentals; buy five-cent net edges in seat-count or control contracts."
+    },
+    {
+      "id": 75,
+      "rule": "After an official timestamped delegate allocation update, apply the relevant party/state thresholds and remaining-delegate model to nomination probabilities; buy five-cent net edges at the next delayed quote."
+    },
+    {
+      "id": 76,
+      "rule": "At daily noon UTC, update a turnout model with public as-of registration/early-vote data and earlier-cycle calibration; price turnout contracts only under matching voter/population definitions and buy five-cent net edges."
+    },
+    {
+      "id": 77,
+      "rule": "After an official results-feed update, use known outstanding-vote counts/composition and a prior-fitted counting model, wait measured feed latency, and buy only contemporaneous five-cent net edges before contractual resolution."
+    },
+    {
+      "id": 78,
+      "rule": "Enumerate differences between race-call, certification and winner contracts; trade only a verified payoff-dominant bundle or independently modeled call/certification gap after costs, never assume a media call equals official settlement."
+    },
+    {
+      "id": 79,
+      "rule": "At a fixed pre-election cutoff, add an incumbency correction estimated only from earlier elections to an as-of polls/fundamentals model; compare identical events without the correction and buy five-cent net edges."
+    },
+    {
+      "id": 80,
+      "rule": "At daily noon UTC, simulate seat shares and permitted coalition/control rules using public pre-cutoff information and correlated polling errors; buy five-cent net edges only for the exact named coalition condition."
+    },
+    {
+      "id": 81,
+      "rule": "One business day before earnings, forecast the exact reported EPS metric from timestamped consensus and older first-reported EPS errors; integrate rounding/adjustment rules and buy five-cent net edges."
+    },
+    {
+      "id": 82,
+      "rule": "One business day before earnings, model the joint revenue/EPS distribution from timestamped forecasts and older releases; price verified joint or nested contracts without multiplying correlated marginal probabilities."
+    },
+    {
+      "id": 83,
+      "rule": "At a fixed daily noon cutoff before a product deadline, use a preregistered launch-timing model fit to older public launch histories and timestamped company milestones; buy five-cent net edges for the exact launch definition."
+    },
+    {
+      "id": 84,
+      "rule": "At daily noon UTC, estimate a regulatory decision hazard from older cases and public docket milestones available by then; price the precise deadline/agency action and buy five-cent net edges."
+    },
+    {
+      "id": 85,
+      "rule": "At daily noon UTC, update merger-completion probability from timestamped filings, approvals and financing milestones using earlier-deal calibration; price exact completion/termination definitions and buy five-cent net edges."
+    },
+    {
+      "id": 86,
+      "rule": "On verified public filing publication, extract only predetermined structured facts, update an independently calibrated event model, wait one quote interval and buy five-cent net edges without using later amendments."
+    },
+    {
+      "id": 87,
+      "rule": "After an official announcement with independently recorded publication time, apply a pre-specified fact-to-contract rule, wait measured feed latency and buy only an observed quote leaving five cents net edge before resolution."
+    },
+    {
+      "id": 88,
+      "rule": "At daily noon UTC, fit a discrete-time event hazard using older resolved event/censoring histories and as-of public covariates; integrate hazard to the contract deadline and buy five-cent net edges."
+    },
+    {
+      "id": 89,
+      "rule": "At daily noon UTC, update launch-delay hazard from verified pre-cutoff milestones and past program delays, compare with a constant-hazard control and buy five-cent net edges for the exact deadline definition."
+    },
+    {
+      "id": 90,
+      "rule": "At a fixed daily cutoff, add pre-specified interactions among timestamped company/event features to a past-only calibrated probability model; compare with the same additive model and buy five-cent net edges at delayed entry."
+    },
+    {
+      "id": 91,
+      "rule": "Estimate global and probability-cell residual corrections from different events already resolved before the decision, shrink cell corrections toward zero, and buy a side only if corrected probability leaves five cents after ask and fees."
+    },
+    {
+      "id": 92,
+      "rule": "Buy the first eligible YES/NO side costing at least one and less than ten cents once per contract and hold to settlement; compare with the opposite-side price-band policy rather than treating frequent losses as proof of mispricing."
+    },
+    {
+      "id": 93,
+      "rule": "Buy the first eligible weather NO quote costing 98 to less than 99.1 cents once per contract and hold to settlement; require positive volume, spread at most five cents and entry before close."
+    },
+    {
+      "id": 94,
+      "rule": "At fixed 2/6/24/168-hour recorded-close horizons, calibrate probability-cell residuals using different events settled before the decision, require twenty events and shrink by twenty; enter at the exact next-hour quote and compare with pooled-horizon price-cell control."
+    },
+    {
+      "id": 95,
+      "rule": "After independently timestamped public news, compute a pre-fitted directional probability update, enter at the first quote at least one full interval later when five cents net edge remains, and exit after six hours or before close using observed bids."
+    },
+    {
+      "id": 96,
+      "rule": "When price moves at least ten cents after verified public news but a pre-fitted independent fair-value update is at most two cents, trade toward that fair value after one full quote interval only with five cents net edge; exit at six hours or earlier close."
+    },
+    {
+      "id": 97,
+      "rule": "Fit a linked-market lag relationship using older synchronized observations only; after a leader move, wait one full hour and buy the lagging side only when predicted next-hour net edge is five cents, then exit one hour later at bid. Retain unpriced exits as unresolved."
+    },
+    {
+      "id": 98,
+      "rule": "Apply quarter-Kelly to an unchanged independently generated settlement signal using its as-of win probability and all-in acquisition cost, cap any one contract at two percent of acquisition-cost equity and event cost at $100; compare with fixed units."
+    },
+    {
+      "id": 99,
+      "rule": "Apply shared event/cluster cash caps to otherwise identical signals, release capital only at recorded exits/settlement, and compare PnL and acquisition-cost drawdown with fixed caps. Current replay tests event-cap exposure, not a full estimated cross-event correlation model."
+    },
+    {
+      "id": 100,
+      "rule": "Blend the thirty-minute-lag ridge and observation-gap intraday probabilities at fixed 50/50 weights, on exact common event/ticker/decision/entry rows; buy the best five-cent-edge side once per event and compare both components on those same rows."
+    }
+  ]
+}

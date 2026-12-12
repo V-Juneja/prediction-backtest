@@ -1,0 +1,45 @@
+{
+  "id": "weather_update_replication_2026_oct_dec_v1",
+  "frozen_at": "2026-12-06T23:06:24.842568+00:00",
+  "scope": "Frozen historical replication plan, not a prospective untouched holdout",
+  "source_code_sha256": "4336cd8fea24fd44dbe63cbfc7e3c52ce350575c6c27b46228938d2859090daa",
+  "target_dates": [
+    "2026-10-07",
+    "2026-12-05"
+  ],
+  "station": "KNYC",
+  "model_pair": [
+    "forecast_update",
+    "prior_at_update_time"
+  ],
+  "primary_availability_lag_hours": 6,
+  "availability_sensitivity_hours": 12,
+  "entry_delay_hours": 1,
+  "major_update_threshold_F": 2,
+  "minimum_net_edge": 0.05,
+  "minimum_prior_resolved_training_days": 30,
+  "units_cap": 100,
+  "event_cash_cap": 100,
+  "bankroll": 10000,
+  "slippage_sensitivities": [
+    0,
+    0.01,
+    0.02
+  ],
+  "data_requirements": [
+    "GFS previous-day 12Z and target-day 00Z, exact runs only",
+    "Kalshi NYC high-temperature contract rules/outcomes and historical entry quotes",
+    "Record missing runs and missing quotes; no nearest-run replacement"
+  ],
+  "evaluation": [
+    "All qualifying target dates, not selected winners",
+    "Compare newer forecast with old-forecast control at identical times",
+    "Report proper scores, capital returns, unpriced entries and week-block uncertainty",
+    "No parameter changes based on this replication; changes require another version"
+  ],
+  "limitations": [
+    "Public outcomes already exist; model has been selected on earlier data",
+    "Original model receipt timestamps remain unverified",
+    "Candles do not establish available depth or actual fills"
+  ]
+}

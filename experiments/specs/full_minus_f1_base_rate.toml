@@ -1,0 +1,10 @@
+id = "full_minus_f1_base_rate"
+hypothesis = "Removing the Bayesian expert tests its incremental contribution."
+forecaster = "full_minus_f1_base_rate"
+features = ["market_p", "category", "price_band", "hours_to_close", "question", "event_id"]
+comparator = "f0_market"
+metric = "log_loss"
+data = "synthetic"
+horizons = [24, 72, 168]
+pass_threshold = "ci_hi < 0 and holm_p < 0.05"
+screen_threshold = "mean_diff >= 0 and p_one_sided > 0.5"

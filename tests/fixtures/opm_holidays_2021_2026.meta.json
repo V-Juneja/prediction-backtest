@@ -1,0 +1,5 @@
+{
+  "source_url": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+  "raw_sha256": "d1b08173e028983252e3cb0c09154b1236767448606b99cb62da01e987ec01b0",
+  "scope": "Only six public schedule tables for portable parser tests; footnotes retained in row text"
+}

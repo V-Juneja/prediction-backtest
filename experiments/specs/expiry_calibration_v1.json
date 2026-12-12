@@ -1,0 +1,20 @@
+{
+  "original_id": 94,
+  "scope": "Exploratory historical replay, not untouched holdout",
+  "decision_horizons_hours_before_recorded_close": [2, 6, 24, 168],
+  "decision_quote": "First hourly timestamp on or after close minus horizon, no more than one hour later; exact snapshot only",
+  "entry": "Exact next hour after decision; missing remains missing",
+  "training": "Same series, earlier settled different events only; collapse residuals within event",
+  "models": ["price_cell_control", "expiry_price_cell"],
+  "probability_bins": 5,
+  "minimum_cell_events": 20,
+  "shrinkage_event_count": 20,
+  "minimum_net_edge": 0.05,
+  "orders": "Best modeled net edge once per event per horizon and model, hold to settlement",
+  "bankroll": 10000,
+  "event_cash_cap": 100,
+  "max_contracts": 100,
+  "slippage_per_entry": [0, 0.01, 0.02],
+  "split": "First 70 percent of unique events sorted by earliest quote; same global split for models/horizons",
+  "limitations": ["Recorded close metadata is not an audited original schedule vintage", "Current quote/volume filters and generic fees; no fill/depth proof", "Historical period already explored", "Horizon controls share events and labels"]
+}

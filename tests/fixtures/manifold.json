@@ -1,0 +1,7 @@
+[
+  {"id":"m1","question":"Synthetic personal research fixture?","outcomeType":"BINARY","isResolved":true,"resolution":"YES","createdTime":1704067200000,"closeTime":1704844800000,"resolutionTime":1704848400000,"groupSlugs":["fixture"],"description":{"type":"doc","content":[]},"url":"https://example.invalid/fixture"},
+  {"id":"m2","question":"Synthetic NO fixture?","outcomeType":"BINARY","isResolved":true,"resolution":"NO","createdTime":1704067200000,"closeTime":1704844800000},
+  {"id":"skip","outcomeType":"BINARY","isResolved":true,"resolution":"MKT"},
+  {"id":"cancel","outcomeType":"BINARY","isResolved":true,"resolution":"CANCEL"},
+  {"id":"unresolved","outcomeType":"BINARY","isResolved":false,"resolution":"YES"}
+]

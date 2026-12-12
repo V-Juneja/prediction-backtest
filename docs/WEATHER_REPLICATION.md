@@ -1,0 +1,11 @@
+# Frozen October–December weather replication
+
+The two specifications in `experiments/specs/weather_*_replication_2026_oct_dec_v1.json` freeze the forecast-update and low-temperature models. The dependency manifest records the five strategy files and both specification hashes. The runner checks these hashes and refuses changes.
+
+`python -m scripts.collect_weather_replication` collects only public inputs: all listed KXHIGHNY and KXLOWTNYC brackets for October 7–December 5, 2026, hourly quotes in a fixed 06–14 UTC window, exact GFS prior-day 12Z and target-day 00Z forecasts, and routine/special Central Park METAR observations. Raw bytes and SHA-256 metadata are immutable. Collection is cached, capped at 1,100 new requests per invocation, and stops below 24 GiB free. Errors and missing forecast issuances remain missing. Both current catalog pages must be exhausted, and all 60 target dates must be represented before scoring.
+
+`python -m scripts.kalshi_weather_replication` adapts the current API's dollar-price schema and calls the frozen strategy functions. Training uses only previously resolved dates, including earlier replication dates as time advances. The low model preserves its prequential calibration history from the earlier archive. It tests the registered ridge and observation-gap models at a 30-minute observation lag; it does not select a different lag after observing performance. The update model and older-forecast control use the same two-degree trigger and matching entry times at six- and twelve-hour assumed availability lags.
+
+`python -m scripts.summarize_weather_replication` reports profit, whole-account return, return on committed cost, two-cent entry stress, paired Brier differences, and week-cluster uncertainty. All are historical, hypothetical candle-fill results. Forecast initialization and observation-valid times do not verify original publication; candle volume does not verify executable size. This is a frozen historical replication, not a prospective untouched holdout.
+
+`python -m scripts.verify_kalshi_replays` checks exported cash/exposure accounting. `python -m scripts.verify_kalshi_trade_inputs` reconciles each exported leg's entry, generic fee and settlement against original raw responses. The offline research runner includes these steps and archives code and outputs in an immutable run directory.

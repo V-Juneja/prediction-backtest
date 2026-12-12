@@ -1,0 +1,24 @@
+{
+  "original_id": 47,
+  "scope": "First-release total retail-sales nowcast using timestamped card-spending vintages, vehicle sales and gasoline prices. CARD daily/weekly and later monthly formats are explicitly tagged; this is not CARTS or a latest-revised backcast.",
+  "frozen_before_price_collection": true,
+  "target": "Census advance retail trade and food services seasonally adjusted month-over-month headline, from dated RSAFS snapshots. Require exact rule/target/release-date and observed binary outcome agreement. Missing or ambiguous first releases are excluded.",
+  "first_release_labels": "First appearance after initial seed snapshot. Monthly ratio uses current and previous-month levels from the SAME first-release snapshot, with +/-0.5 million dollars uncertainty regardless of CSV trailing decimal zeros. Certify one-decimal ROUND_HALF_UP headline only if both bounds agree.",
+  "decision": "23:00 UTC on the previous Monday-Friday business day before the explicit/independently matched release date. Reject federal-holiday decisions rather than infer alternative schedules; historical schedule vintages unverified.",
+  "card_availability": "Official OpportunityInsights repository file at the latest version whose author and committer timestamps are both at least one hour before decision. SHA-pinned bytes, not current-main backfills. Monthly file takes precedence only after it exists and if its latest eligible month is no older than the daily/weekly alternative. Git timestamps are a public version-time proxy, not authenticated external feed receipts.",
+  "card_feature": "Use 1+spend_all. Monthly rows represent one month. Older daily/weekly rows are aggregated within month: require at least 21 daily dates or 3 weekly dates and an observed date within ten days of month end. Compute 100*log(month_level/previous_month_level) from adjacent complete months in the SAME version. Select newest such month <=target, maximum three months stale. Include staleness in months and monthly-format indicator as separate predictors. Reject nonpositive levels, unknown frequency and missing adjacent coverage; no interpolation or cross-version level splicing.",
+  "auto_feature": "From TOTALSA snapshot dated the calendar day before the decision day: current target and preceding-month seasonally adjusted vehicle volumes must exist and be positive. Feature 100*log(target/previous). Snapshot following New York midnight availability must precede decision.",
+  "fuel_feature": "From GASREGW at that same dated snapshot. At least three published weekly observations in each of target and preceding months, dates <=snapshot date. Feature 100*log(mean(target_prices)/mean(previous_prices)). No observation-date-as-publication shortcut.",
+  "ar_features": "Previous three target months first-release headline changes, with their source labels available before decision; no substitution of revised histories. Common card/auto/fuel and history gates for all models.",
+  "models": [
+    "card_auto_fuel_ridge",
+    "retail_ar_control",
+    "last_print_control"
+  ],
+  "training": "Latest up to 60 complete earlier vectors in 84 calendar months, minimum30, each constructed at its own pre-release cutoff. All first-print labels available before current decision. Standardize using training means/SD only, Ridge alpha10 with intercept; full model uses AR3+card log change+card staleness+monthly-format flag+auto log change+fuel log change. AR control uses AR3, same training rows. Last-print control uses the previous first-release change, same history gate.",
+  "calibration": "Per model latest24 older prequential forecast errors available before decision, minimum12. Add mean bias; sample residual SD floored0.2 percentage points. Student-t release distribution with df=n-1, scale=SD*sqrt(1+1/n), threshold boundary strict-above threshold+0.05.",
+  "entry": "First eligible hourly close decision+1h through decision+6h, strictly before actual close/release. Choose one strongest side per target month only if modeled net edge>=0.05 after generic rounded taker fees. Abstain at that timestamp if no edge; no later price fishing.",
+  "positions": "$100/event committed-capital cap, at most100 contracts/order, $10000 cash-funded account, hold to actual settlement. Stress +0/+1/+2 cents per entry, rerun integer sizing.",
+  "split": "Chronological first70% of source/rule-admitted target events development, remaining30% later evaluation, split before forecast/quote abstention. Reused retrospective data, not prospective independent validation.",
+  "limits": "Point-in-time public version proxies, evolving card measurement/frequency and sample coverage, stale inputs, sparse 2026 contracts, unverified original release-calendar/rule receipts, generic fees, unproven candle fills/depth. Do not call missing-input events zero-profit observations."
+}

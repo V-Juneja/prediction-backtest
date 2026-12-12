@@ -1,0 +1,12 @@
+id = "full_survivors_r1-synthetic_synthetic"
+hypothesis = "Development-selected experts may capture complementary market errors; adaptive exploratory combination, not confirmation."
+forecaster = "full_strategy"
+members = ["h_meanrev", "h_momentum"]
+features = ["abs_move_24h", "market_p", "ret_1h", "ret_24h", "ret_7d"]
+comparator = "f0_market"
+metric = "log_loss"
+data = "synthetic"
+horizons = [24, 72, 168]
+pass_threshold = "ci_hi < 0 and holm_p < 0.05"
+screen_threshold = "mean_diff >= 0 and p_one_sided > 0.5"
+selection_trial_hashes = ["04da85f7a3eb7b8bd920d8c1c0fdf92e0cbfb95670ae834bb8402895fa864cfd", "446daad29ff984391b6827324d3b3767c3c1a75a5ccbdfd8b9337eeab49430f3", "c6e0d57e9792062336839189eea7c71987770e3a00f793ac0362d25bc05b9dec", "26a060e2f390608d7a0106807be885cac3473ca54c1abf94e70ddc73b28fb33f", "55b48b1a1edd867e54cc52837c7345269b269adfd869b1f485378c39249facf0", "d644c9910f2517589acaddf54e05612e638273443c6c3f0434ee4af955083d75", "79fb2c460d6f92eecf134306bb41f95ae58668678a6b9c216177719b7ee99d7a", "e8c0721159649a1475964c687082b9a614099a08b5d1ab688e8f783b15febf88", "250f888dc90293f5c26fc3c365b377a7479164c18278cbfb13a4d3c3d8bf8ce9", "20c562b75dda05ff6d123da4d649d205efbecd31db193c4531271fd4513aa1a3", "2a2b961cb6f82671b30b2ccf551bfb31cee3fcc4624603ee68ca1183ff50499e", "ffe16890b74a3986e2f79235b36d1ea6b48bbd09105ae71e909a5a5fb0c74287", "7a247a8a5f8d4b19f3901a83d688f417e6f640b75cd4e60d4f9ad9487b1e7c15"]

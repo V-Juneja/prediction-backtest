@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prediction-portfolio"
+version = "0.2.0"
+description = "Prediction market forecasting, chronological evaluation, and execution-aware research"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy", "pandas", "scipy", "scikit-learn", "matplotlib", "requests", "pyarrow",
+  "python-dotenv", "openpyxl==3.1.5", "xlrd==2.0.2", "pdfplumber==0.11.9", "pyreadr==0.5.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "ruff"]
+local = ["torch", "transformers", "accelerate"]
+
+[project.scripts]
+pp = "pp.cli:main"
+pp-demo = "pp.demo:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "network: needs internet (deselected by default)",
+  "slow: long-running checks",
+  "local_model: requires optional local model dependencies",
+]
+addopts = '-m "not network and not local_model"'
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

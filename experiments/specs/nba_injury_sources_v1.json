@@ -1,0 +1,15 @@
+{
+  "original_strategy_id": 58,
+  "purpose": "Source qualification for official availability-change subset, not confirmed starting-lineup replication",
+  "start_date": "2026-01-01",
+  "end_date": "2026-01-31",
+  "slots_eastern": ["11_00AM", "03_00PM"],
+  "selection": "All calendar days in January 2026 and both fixed report slots, independent of injuries, outcomes or prices",
+  "source": "nba_injury_reports_v1",
+  "max_requests": 64,
+  "minimum_free_gib": 24,
+  "assumed_delivery_delay_minutes": 15,
+  "parser": "Fixed-column PDF coordinates; printed report time must agree with filename; preserve incomplete submissions and absent players separately",
+  "signal_candidate": "Same player/game/team listed with a non-Out status in earlier report and Out in later report, with later assumed availability and an additional full hourly quote interval both before scheduled tip",
+  "limitations": ["Report issuance is not a measured public response receipt", "Later availability does not prove first public announcement", "Injury availability is not official starting-lineup confirmation", "A player missing from a report is not automatically Available", "No performance claim until strength model, rule mapping, quote replay and independent audits pass"]
+}

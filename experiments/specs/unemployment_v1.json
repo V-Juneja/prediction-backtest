@@ -1,0 +1,39 @@
+{
+  "original_id": 44,
+  "scope": "Exploratory unemployment baseline using previously settled contract labels; no consensus or real-time macro nowcast claim",
+  "series": [
+    "KXU3",
+    "U3"
+  ],
+  "decision": "12:00 UTC on the first day after the target month",
+  "entry": "Earliest eligible hourly quote at or after 13:00 UTC that day and within seven days of decision; one common timestamp for both models, abstain if no edge there",
+  "training": "Only distinct target months whose contracts settled before decision; at least thirteen previous months",
+  "lookback_months": 13,
+  "models": [
+    "last_value",
+    "trailing_mean_control"
+  ],
+  "last_value": "Mean equals most recent settled rate; sigma is sample standard deviation of the twelve differences among thirteen latest settled rates",
+  "trailing_mean_control": "Mean and sample standard deviation of the latest thirteen settled rates",
+  "minimum_sigma_percentage_points": 0.1,
+  "rounding_boundary_percentage_points": 0.05,
+  "minimum_net_edge": 0.05,
+  "orders": "Best estimated net edge among available bracket sides at the common first entry, one per target month, hold to settlement",
+  "bankroll": 10000,
+  "event_cash_cap": 100,
+  "max_contracts": 100,
+  "slippage_per_entry": [
+    0,
+    0.01,
+    0.02
+  ],
+  "split": "First 70 percent of admissible target months earlier; remaining months later; same for models",
+  "limitations": [
+    "Contract settlement labels may reflect fallback provisions and retrospective corrections; original metadata vintages unverified",
+    "Existing market definitions and binary labels must agree before admission",
+    "Candle quotes do not establish executable size",
+    "Generic fees are a sensitivity, not a verified historical schedule"
+  ],
+  "training_month_continuity": "Latest thirteen training targets must be consecutive months, and current target must immediately follow the latest training target; otherwise abstain",
+  "input_audit_amendment": "Before first replay results: reject missing numeric rule thresholds, normalize whitespace, and abstain on discontinuous monthly training histories"
+}

@@ -1,0 +1,22 @@
+{
+  "scope": "Explicit name expansion only; ambiguous joint pollsters remain unmapped, with zero house correction",
+  "aliases": {
+    "Emerson Coll.": "Emerson College",
+    "Marist Coll.": "Marist College",
+    "Marquette Law School": "Marquette University Law School",
+    "Monmouth U.": "Monmouth University",
+    "Quinnipiac U.": "Quinnipiac University",
+    "Suffolk U.": "Suffolk University",
+    "Franklin + Marshall Coll.": "Franklin & Marshall College",
+    "Florida Atlantic U.": "Florida Atlantic University",
+    "Muhlenberg Coll.": "Muhlenberg College",
+    "Public Policy Inst. of Calif.": "Public Policy Institute of California",
+    "Insider Advantage": "InsiderAdvantage",
+    "Research and Polling": "Research & Polling Inc.",
+    "Roanoke Coll.": "Roanoke College Institute for Policy and Opinion Research",
+    "Mason Dixon": "Mason-Dixon Polling & Strategy",
+    "Mason-Dixon": "Mason-Dixon Polling & Strategy",
+    "SSRS for CNN": "SSRS",
+    "Selzer": "Selzer & Co."
+  }
+}

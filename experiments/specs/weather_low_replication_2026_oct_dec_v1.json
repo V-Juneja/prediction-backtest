@@ -1,0 +1,41 @@
+{
+  "id": "weather_low_replication_2026_oct_dec_v1",
+  "frozen_at": "2026-12-06T23:24:36.352779+00:00",
+  "scope": "Frozen historical replication plan; not a prospective untouched holdout",
+  "source_code_sha256": "0764e68f8a9e2101572635170b1782f0ab9a4054254de8c5d3f65619a47ff707",
+  "target_dates": [
+    "2026-10-07",
+    "2026-12-05"
+  ],
+  "station": "NYC/KNYC",
+  "target": "Weather Company CLINYC minimum temperature",
+  "primary_models": [
+    "intraday_ridge",
+    "observed_gap"
+  ],
+  "primary_observation_lag_minutes": 30,
+  "decision_local_hour": 6,
+  "entry_delay_minutes": 60,
+  "minimum_net_edge": 0.05,
+  "units_cap": 100,
+  "event_cash_cap": 100,
+  "bankroll": 10000,
+  "slippage_sensitivities": [
+    0,
+    0.01,
+    0.02
+  ],
+  "training": "Resolved earlier days only; unchanged model and calibration settings from frozen source",
+  "selection": "All listed brackets at fixed entry; no outcome-based date/contract selection",
+  "evaluation": [
+    "Keep and report both earlier and later-period failures",
+    "Report matched quote counts, account PnL, proper scores and weekly uncertainty",
+    "Do not retune against this replication; use another version for changes"
+  ],
+  "limitations": [
+    "Retrospective METAR valid times, assumed delivery lag",
+    "Sensor/settlement-source differences",
+    "No historical displayed depth or fill proof",
+    "Public outcomes already exist; selected on earlier exploratory results"
+  ]
+}

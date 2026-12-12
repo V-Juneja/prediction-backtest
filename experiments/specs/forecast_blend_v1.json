@@ -1,0 +1,18 @@
+{
+  "original_id": 100,
+  "scope": "Exploratory fixed-weight blend of existing point-in-time forecast outputs; all periods reused",
+  "kinds": ["high", "low"],
+  "components": ["intraday_ridge", "observed_gap"],
+  "weights": [0.5, 0.5],
+  "observation_lag_minutes": 30,
+  "controls": "Each component on exactly the same common forecast/quote rows as the blend",
+  "decision": "Existing fixed intraday decision; only matched decision and entry times",
+  "minimum_net_edge": 0.05,
+  "selection": "Best estimated net edge once per event, hold to settlement",
+  "bankroll": 10000,
+  "event_cash_cap": 100,
+  "max_contracts": 100,
+  "slippage_per_entry": [0, 0.01, 0.02],
+  "split": "Preserve original earlier/later event IDs; October–December is a reused extension, not independent replication of this blend",
+  "limitations": ["Components and periods selected after earlier exploratory results", "Components are correlated and individually unvalidated", "Forecast publication lags are assumptions", "Candle quote fills are hypothetical"]
+}

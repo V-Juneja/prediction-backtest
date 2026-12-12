@@ -1,0 +1,15 @@
+{
+  "recorded_at": "2026-12-06T23:24:36.353209+00:00",
+  "plan_sha256": {
+    "experiments/specs/weather_update_replication_2026_oct_dec_v1.json": "cc4d0c5d6175efb9ba34fd014252bce6760ce558910e3ef680bec93bd7f4cd7f",
+    "experiments/specs/weather_low_replication_2026_oct_dec_v1.json": "969166d611c3b637400e170d3dabf9210c7ebc65c842182b4b8454c48999487c"
+  },
+  "strategy_dependency_sha256": {
+    "scripts/kalshi_weather_variant_replay.py": "4336cd8fea24fd44dbe63cbfc7e3c52ce350575c6c27b46228938d2859090daa",
+    "scripts/kalshi_intraday_weather_replay.py": "0764e68f8a9e2101572635170b1782f0ab9a4054254de8c5d3f65619a47ff707",
+    "scripts/kalshi_weather_model_replay.py": "2f70c167db7a19f15e6f9654030d15e2af292d0c7ca0be8978f286ce6390a17a",
+    "scripts/kalshi_evidence_suite.py": "c1d9ce50db1349da98c88af477cbe76a4b37fda1b153572ebc544bee9afdbe6c",
+    "src/pp/research/replay.py": "02735a64f27140dc3cf5e45682c9f596f8412696d56c6e0becb5f2b9e49a2a23"
+  },
+  "scope": "Frozen before replication-specific forecast and quote collection; input adapters and audit tooling may be separately versioned"
+}

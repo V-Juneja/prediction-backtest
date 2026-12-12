@@ -1,0 +1,61 @@
+{
+  "original_id": 11,
+  "scope": "NBA championship/conference-title implication diagnostic, with explicit re-entry/cancellation risk; not unconditional arbitrage",
+  "seasons": [
+    2025,
+    2026
+  ],
+  "series": [
+    "KXNBA",
+    "KXNBAEAST",
+    "KXNBAWEST"
+  ],
+  "matching": "Exact parsed team text, matching ticker team code, unique same-season title pair and explicit event season metadata; no fuzzy or outcome-based matching",
+  "bundle": "YES conference winner plus NO league champion",
+  "normal_format_states": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "exception_stress_state": [
+    1,
+    0
+  ],
+  "strict_policy": "No entry: full documented-rule stress permits zero bundle payout; original rule vintages unverified",
+  "conditional_policy": "Diagnostic only, assuming normal playoffs and no adverse contract re-entry, disqualification, cancellation or partial-payout exception; first common quote costing less than $1 after generic fees and 1-cent buffer per leg",
+  "quote_window": "Whole shared actual lifetime, ending before earliest close or settlement; hourly candles in at most 2000-period chunks",
+  "bankroll": 10000,
+  "event_cash_cap": 100,
+  "max_contracts": 100,
+  "event_grouping": "All team bundles in the same league season share the event cash cap",
+  "slippage_per_entry_leg": [
+    0,
+    0.01,
+    0.02
+  ],
+  "sources": [
+    "https://assets.kalshi.com/contract_terms/TITLE.pdf",
+    "https://www.nba.com/playoffs/2026/series",
+    "https://cms.nba.com/wp-content/uploads/sites/4/2024/06/NBA-Consitution-By-Laws-June-2024.pdf",
+    "https://www.nba.com/standings?Season=2024-25",
+    "https://www.nba.com/standings?Season=2025-26"
+  ],
+  "limitations": [
+    "Current title terms explicitly leave originally eliminated contracts NO even after re-entry; normal sports implication is not full contractual equivalence",
+    "Cancellation/partial-payout/disqualification and differing resolution times require richer contingent-payoff models",
+    "Final event/market metadata does not prove original rule versions",
+    "Hourly closing quotes do not establish simultaneous execution or quantity",
+    "Two seasons and related team bundles are not independent observations"
+  ],
+  "conference_validation": "Validate team code against a fixed NBA Eastern/Western roster for 2024-25 and 2025-26, independently of market labels; reject impossible conference listings",
+  "input_audit_amendment": "Before first replay results, reject a Dallas Eastern-Conference listing using the league roster; no performance-based pair selection"
+}

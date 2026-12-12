@@ -1,0 +1,6 @@
+[
+  {"id":"b1","contractId":"m1","createdTime":1704070800000,"probAfter":0.6},
+  {"id":"b2","contractId":"m1","createdTime":1704074400000,"probAfter":0.7},
+  {"id":"limit","contractId":"m1","createdTime":1704070800000,"probAfter":0.99,"limitProb":0.8},
+  {"id":"redeem","contractId":"m1","createdTime":1704070800000,"probAfter":1.0,"isRedemption":true}
+]

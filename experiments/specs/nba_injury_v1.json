@@ -1,0 +1,22 @@
+{
+  "original_strategy_id": 58,
+  "scope": "Exploratory official injury-availability downgrade subset; not confirmed starting-lineup announcement replication",
+  "reports": "Fixed January 2026 11AM and 3PM slots in nba_injury_sources_v1.json",
+  "signal": "At least one explicit non-Out to Out transition in the same named game, team and player; one forecast/order attempt per game",
+  "prior_player_strength": {"training_seasons": [2023, 2024, 2025], "minimum_stint_seconds": 30, "ridge_alpha": 250, "solver": "lsqr", "response": "48 times home margin divided by stint minutes", "sample_weight": "stint minutes", "features": "Home player +1, away player -1, unpenalized intercept"},
+  "status_calibration": {"source": "nba_injury_calibration_v1", "report_dates": "2025-12-22 through 2025-12-29", "slot": "11_00AM", "fixed_fit_cutoff": "2026-01-01T20:15:00Z", "result_delay_hours": 48, "playing_probability": "Beta(1,1) posterior mean for every earlier report status, including Out; missing report membership uses prior observed playing frequency"},
+  "pre_price_qualification_amendment": "Earlier calibration contains two appearances among 325 Out observations. Replace the initial zero-Out simplification with the same Beta(1,1) estimator used for every other status. This correction precedes model fitting and entry-price collection; no return-selected adjustment.",
+  "role_model": {"last_team_games": 10, "minimum_observed_games_for_changed_player": 3, "roster": "Latest fully known team box before decision, augmented only with current officially named report players whose identity is already known", "minutes": "Prior conditional mean minutes when played; unlisted player's playing frequency comes from prior observed boxes, without treating report absence as Available", "allocation": "Expected minutes renormalized to 240, capped at 48 per player by iterative redistribution; require five positive players"},
+  "probability": "Normal home margin; bias and standard deviation fit to eligible older calibration games using earlier 11AM reports; minimum 20 games, sigma floor 10 points; same calibration for updated and unchanged-report controls",
+  "control": "Identical player/role/uncertainty model retaining the earlier report states at the later decision",
+  "decision": "Later 3PM report plus assumed 15 minute delivery delay",
+  "pre_price_tip_qualification": "KXNBAGAME primary rules identify teams and original date but omit a clock. Require the official pregame PDF clock to have a unique same-date AM/PM interpretation after decision+1h and to match the precise box schedule. Never infer tip from expiration time. Current BASKETBALLGAMEWIN terms support the default whole-game overtime definition, but are not authenticated January rule versions.",
+  "entry": "First valid hourly quote at least one further full hour after decision and strictly before original contract tip; five-cent net edge; at most one best side of home contract per game",
+  "bankroll": 10000,
+  "event_cash_cap": 100,
+  "max_contracts": 100,
+  "slippage_per_entry": [0, 0.01, 0.02],
+  "development_report_days": "January 1-15",
+  "later_report_days": "January 16-31",
+  "limitations": ["First public announcement and original PDF response receipt unmeasured", "Official injury status is not an official starting lineup", "Only eight earlier report dates calibrate status/uncertainty", "Retrospective boxes and reconstructed stints can include later data corrections", "Original contract tip must match source schedule; delayed/suspended/cancelled exceptions need explicit qualification", "Fixed hourly quotes do not prove executable size", "Exploratory subset selected during a broad multi-strategy research program"]
+}

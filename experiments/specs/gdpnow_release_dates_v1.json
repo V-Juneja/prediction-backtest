@@ -1,0 +1,6 @@
+{
+  "2016Q2": {"date": "2016-07-29", "source_url": "https://www.bea.gov/news/2016/gross-domestic-product-2nd-quarter-2016-advance-estimate"},
+  "2020Q3": {"date": "2020-10-29", "source_url": "https://www.bea.gov/news/2020/gross-domestic-product-third-quarter-2020-advance-estimate"},
+  "2024Q3": {"date": "2024-10-30", "source_url": "https://bea.gov/news/2024/gross-domestic-product-third-quarter-2024-advance-estimate"},
+  "2026Q3": {"date": "2026-10-29", "source_url": "https://www.bea.gov/news/2026/gdp-advance-estimate-3rd-quarter-2026/"}
+}

@@ -14,3 +14,29 @@ build/
 target/
 *.log
 .duo/
+!.env.example
+# Root storage only; src/pp/data is portable package code.
+/data/*
+!/data/README.md
+reports/**/cache/
+*.parquet
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+# Generated research runs and private working notes are not portfolio source.
+/reports/*
+!/reports/portfolio/
+!/reports/synthetic/
+/reports/synthetic/*
+!/reports/synthetic/benchmark.md
+!/reports/kalshi/
+/reports/kalshi/*
+!/reports/kalshi/evidence_suite_v1/
+/reports/kalshi/evidence_suite_v1/*
+!/reports/kalshi/evidence_suite_v1/strategy_ledger.json
+/experiments/LOG.md
+/experiments/trials.jsonl
+/experiments/HOLDOUT_LOCK.json
+/tmp/
+/prompt.md
+/docs/HARDWARE.md
