@@ -23,9 +23,9 @@ reports/**/cache/
 .pytest_cache/
 .ruff_cache/
 *.egg-info/
-# Generated research runs and private working notes are not portfolio source.
+# Generated research runs and private working notes are excluded.
 /reports/*
-!/reports/portfolio/
+!/reports/research/
 !/reports/synthetic/
 /reports/synthetic/*
 !/reports/synthetic/benchmark.md

@@ -23,4 +23,4 @@ Candlestick volume is historical turnover, not available order-book depth. No ad
 
 ## Public distribution
 
-Raw exchange data, derived research datasets, secrets, machine-specific working files and generated run snapshots are excluded from publication. Published portfolio artifacts contain synthetic predictions and aggregated local-study results. External inputs must be acquired under their own applicable access and redistribution terms.
+Raw exchange data, derived research datasets, secrets, machine-specific working files and generated run snapshots are excluded from publication. Published research artifacts contain synthetic predictions and aggregated local-study results. External inputs must be acquired under their own applicable access and redistribution terms.

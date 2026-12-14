@@ -1,4 +1,4 @@
-"""Credential-free portfolio demo using the production walk-forward harness.
+"""Credential-free forecasting demo using the production walk-forward harness.
 
 Synthetic forecasts demonstrate evaluation mechanics, never real trading alpha.
 """
@@ -89,7 +89,7 @@ def run(output, seed=42, contracts=600, n_boot=500):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=Path("reports/portfolio/demo"))
+    parser.add_argument("--output", type=Path, default=Path("reports/research/demo"))
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--contracts", type=int, default=600)
     parser.add_argument("--bootstrap", type=int, default=500)

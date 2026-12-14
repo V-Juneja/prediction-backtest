@@ -6,7 +6,7 @@
 
 The research question: **does an apparent edge survive information timing, transaction costs, and incomplete execution?**
 
-The distinguishing feature is an explicit evidence boundary: a price signal is not a fill, and a simulated fill is not a verified trade. The repository combines a forecasting harness with a real-data case study that illustrates why that distinction matters.
+Price signals, simulated fills and verified executions are treated as separate evidence levels. The forecasting harness and historical case study document the assumptions needed at each level.
 
 ## Try it in a few minutes
 
@@ -23,13 +23,13 @@ python examples/execution_risk.py
 python -m pytest -q
 ```
 
-The demo fits three forecasting baselines through the same expanding-window harness, scores their common chronological test rows, and writes predictions, metrics, and a calibration chart to `reports/portfolio/demo/`. The data are **synthetic**: the run demonstrates the evaluation pipeline, not real-market outperformance. A frozen example is shown below; use a separate output directory to compare reruns.
+The demo fits three forecasting baselines through the same expanding-window harness, scores their common chronological test rows, and writes predictions, metrics, and a calibration chart to `reports/research/demo/`. The data are **synthetic**: the run demonstrates the evaluation pipeline, not real-market outperformance. A frozen example is shown below; use a separate output directory to compare reruns.
 
 ```bash
 python -m pp.demo --seed 42 --contracts 600 --bootstrap 500 --output /tmp/prediction-demo
 ```
 
-![Synthetic forecasting calibration and log loss](reports/portfolio/demo/calibration.png)
+![Synthetic forecasting calibration and log loss](reports/research/demo/calibration.png)
 
 ## What is implemented
 
@@ -59,7 +59,7 @@ The replay used a $10,000 bankroll, a $100/event cap, at most 100 pairs, and the
 
 **Verified two-leg fills: none demonstrated. Actual execution P&L and fill rate: unknown.** Candles do not establish simultaneous depth, queue position or order acknowledgements. The minute follow-up is adaptively selected, not independent validation. Raw exchange data are not redistributed here.
 
-See the [case study](docs/portfolio/CASE_STUDY.md), [compact evidence](reports/portfolio/nested_threshold_summary.json), and [local-archive replay](scripts/kalshi_nested_threshold_replay.py).
+See the [case study](docs/research/CASE_STUDY.md), [compact evidence](reports/research/nested_threshold_summary.json), and [local-archive replay](scripts/kalshi_nested_threshold_replay.py).
 
 ## Why execution deserves its own test
 
@@ -89,12 +89,12 @@ src/pp/
 scripts/         research collectors, scoped replays and verification tools
 tests/           offline unit, integration, temporal and accounting checks
 examples/        minimal execution-risk walkthrough
-reports/portfolio/  small published demo and summarized historical evidence
+reports/research/  small published demo and summarized historical evidence
 experiments/specs/  research specifications; historical working journals excluded
-docs/portfolio/    architecture, methodology, data contract and résumé notes
+docs/research/    architecture, methodology and data contract
 ```
 
-Start with [architecture](docs/portfolio/ARCHITECTURE.md), [methodology](docs/portfolio/METHODOLOGY.md), [data contract](docs/portfolio/DATA_CONTRACT.md), and [résumé/interview notes](docs/portfolio/RESUME.md). The [research guide](docs/RESEARCH_GUIDE.md) preserves the earlier research workflow; collectors and extended historical experiments require separately available local archives and are not part of the credential-free demo.
+Start with [architecture](docs/research/ARCHITECTURE.md), [methodology](docs/research/METHODOLOGY.md), [data contract](docs/research/DATA_CONTRACT.md). The [research guide](docs/RESEARCH_GUIDE.md) preserves the earlier research workflow; collectors and extended historical experiments require separately available local archives and are not part of the credential-free demo.
 
 ## Reproducibility and limits
 
@@ -108,7 +108,7 @@ Start with [architecture](docs/portfolio/ARCHITECTURE.md), [methodology](docs/po
 
 ```bash
 python -m pytest -q
-python -m ruff check src/pp/demo.py src/pp/research/execution.py tests/test_portfolio_demo.py tests/test_execution_scenarios.py examples
+python -m ruff check src/pp/demo.py src/pp/research/execution.py tests/test_demo.py tests/test_execution_scenarios.py examples
 ```
 
 See [contributing](CONTRIBUTING.md) for the distinction between portable tests and local-archive research, and [data/source policy](docs/DATA_SOURCES.md) before collection. Code licensing is described in [LICENSE](LICENSE); third-party data and model terms remain separate.
