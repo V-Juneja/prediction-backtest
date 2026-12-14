@@ -135,7 +135,7 @@ These are weight-only ceilings; activations, context, caches, and runtime also n
 Worker count uses physical cores (fallback: 1 if unavailable).
 
 Recommended smallest local model: `Qwen/Qwen2.5-0.5B-Instruct`.
-Its license must be verified in step 6 before download/use; no model is installed here.
+Check the model license and training cutoff before download/use.
 Accelerator availability is unknown (`None`) unless optional torch can be imported.
 macOS falls back to system_profiler when sysctl is unavailable.
 """

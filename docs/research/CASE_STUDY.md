@@ -1,4 +1,4 @@
-# Case study: when payoff logic does not become trading profit
+# Nested-threshold replay
 
 ## Hypothesis
 
@@ -22,7 +22,7 @@ The minute trade buys 100 YES contracts at $0.93 and 100 NO contracts at $0.06. 
 
 Adding one cent per leg to the entry price removes every qualifying primary-sample entry. An alternative diagnostic including zero-volume candles raises the CPI minute conditional replay to $0.28 across two bundles. Those zero-volume quotes still do not establish available depth.
 
-## What the study does not establish
+## Execution limits
 
 The archive contains candles, not contemporaneous two-sided depth across both contracts. Order acknowledgements and actual fills are absent. Neither a positive candle volume nor repeated crossed closes proves the pair could be executed. Verified fill rate and actual realized trading profit are unknown.
 

@@ -8,7 +8,7 @@ from urllib.robotparser import RobotFileParser
 
 import requests
 
-USER_AGENT = "prediction-portfolio-research/0.1"
+USER_AGENT = "prediction-backtest-research/0.1"
 logger = logging.getLogger(__name__)
 
 

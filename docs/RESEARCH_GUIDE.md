@@ -1,277 +1,65 @@
-> Historical research guide. Status statements below describe the earlier development workflow; see the root README and portfolio methodology for the current public demo and evidence limits.
+# Research commands
 
-# prediction-portfolio
-
-A research package for calibrated forecasting ensembles, disciplined sizing and
-adaptive edge-decay control. The offline pipeline builds synthetic data, runs
-pre-registered walk-forward experiments and produces reports. All current evidence
-is **DEV walk-forward, holdout untouched**; the success stopping rule is not met.
-No real trades. See [the strategy pitch](STRATEGY.md).
-
-## Setup
-
-Requires Python 3.11+ and internet access to install dependencies:
+The portable examples run without credentials or a private archive:
 
 ```bash
-bash scripts/setup.sh
-.venv/bin/pp hardware
-.venv/bin/python -m pytest -q
-.venv/bin/ruff check src tests scripts
+python -m pp.demo
+python examples/execution_risk.py
 ```
 
-Setup creates `.venv`, installs the editable package with development tools, copies
-`.env.example` to `.env` only if absent, and writes `docs/HARDWARE.md`.
-Torch, transformers, and accelerate are optional (`.[local]`) and are not installed
-by default. Local model licenses must be checked before use.
+The commands below use the experiment runner and local data directories. Run them from the repository root after installing the package.
 
-Edit `.env` for secrets and settings; never commit it. Process environment variables
-take precedence over `.env`. Configuration defaults live in `config/default.toml`;
-existing settings accept `PP_SECTION_KEY` overrides, including `PP_BUDGET_USD`.
-The default API budget is zero; future paid adapters must enforce it.
-
-## Rerun
+## Build snapshots and run experiments
 
 ```bash
-./scripts/rerun.sh                 # offline synthetic build → trials → report
-./scripts/rerun.sh --synthetic     # same default
-./scripts/rerun.sh --real          # requires permitted raw exports already present
-./scripts/rerun.sh --real --fetch  # optional terms/robots-gated bounded fetch
-.venv/bin/pp report --data synthetic  # regenerate reports without new trials
+pp build --synthetic
+pp register --all
+pp run-all --data synthetic
+pp finalize --data synthetic --round r1-synthetic
+pp report --data synthetic
 ```
 
-Reports appear in `reports/synthetic/REPORT.md` (or `reports/{source}/REPORT.md`),
-with benchmarks, calibration PNGs, slices, ablations and costed paper accounting.
-Synthetic/Manifold rows cannot generate cash PnL. A screen-killed strategy is
-reported on its partial development screen, labelled explicitly. Missing external
-or ablation predictions remain BLOCKED. The five implemented model ablations have
-pre-registered specs and run through the same DEV screening pipeline; comparisons
-use intersecting prediction keys and require identical archived evaluation settings.
-Vs-F0 metrics, CIs and raw p-values come directly from verified trial archives;
-Holm/BH use those same archived bootstraps across all full attempts. Reports record
-trial numbers, bootstrap counts and seeds, and verify log loss/Brier against the
-prediction artifacts. Vs-Jev corrections form a separate family, outside the
-vs-F0 correction. Statistical settings are listed in each report.
-Strategy archives preserve bootstrap probability
-SE. Risk simulations require eligible cash rows and stored SE; the shrinkage
-comparison additionally requires nonzero SE. Missing inputs are marked BLOCKED.
+Snapshots use prices observed at or before each forecast time. Model inputs come from the feature allow-list in `pp.data.build`. Training history contains outcomes resolved strictly before the fold starts.
 
-Reruns rebuild ignored parquet artifacts, preserve immutable per-attempt prediction
-archives and append trials labelled `rerun`. Identical spec/evaluation registration
-is a no-op. Repeated full attempts remain in cumulative Holm/BH correction, so a
-rerun may change adjusted verdicts. Every finalization freezes a new exploratory
-survivor blend. The reporting command reads trial archives without opening the
-holdout. Independent verification and clean-copy reproduction are described below.
-
-Real mode handles Polymarket and Manifold when raw records exist, registering
-source-specific specs before running them. It exits with a clear blocker if neither
-source is present. Polymarket automated collection remains terms-blocked; no raw
-real data is currently present. Optional fetch never bypasses a refusal. Manifold
-is play money and cannot support dollar profit claims. See
-[source terms](docs/DATA_SOURCES.md) and [blockers](docs/BLOCKED.md).
-Backtest is available as a Python API; the standalone `pp backtest` command remains
-a placeholder.
-
-**Documentation statistics policy.** Documentation quotes only rerun-invariant
-per-trial metrics, using the exact formatting in the generated benchmark.
-Cumulative corrected values and verdicts live only in
-[reports/synthetic/benchmark.md](reports/synthetic/benchmark.md), regenerated by
-`scripts/rerun.sh`; reruns append full attempts and change cumulative Holm/BH
-corrections. Historical checkpoints explicitly mark statistics as historical,
-as of that step.
-
-## Verification
+Registration records the specification hash and evaluation settings. Re-register after changing either. The runner journals blocked models and failed trials. Repeated full trials remain in the cumulative multiple-comparison family; survivor blends selected on development data remain exploratory.
 
 ```bash
-.venv/bin/pp export-preds --data synthetic
-.venv/bin/python -I scripts/verify_independent.py --data synthetic
-.venv/bin/pp verify --data synthetic  # same isolated script, propagates its exit code
-bash scripts/repro_clean.sh
-.venv/bin/python -m pytest -q
-.venv/bin/ruff check src tests scripts
+pp run h_momentum --data synthetic --stage full
+pp run-all --data synthetic --workers 2
 ```
 
-The deterministic gzip CSV exports the report-selected, hash-verified predictions,
-with trial settings and whole-block IDs. The independent stdlib verifier checks
-point metrics within 1e-9; its separate random-number generator checks bootstrap
-CI endpoints within 0.01 and one-sided p-values within 0.05. Small bootstrap runs
-can exceed these sampling tolerances. Non-synthetic exports must stay under
-`data/derived/` (ignored); their benchmarks remain under `reports/`.
+The screening stage uses the first half of eligible monthly development folds. Previously rejected candidates cannot be rerun as full trials on the same dataset without the required registration changes. See `pp --help` and the command-specific help for available options.
 
-Clean reproduction copies tracked and unignored working-tree files into a temporary
-directory, installs dependencies, reruns synthetic development trials, exports and
-verifies predictions, and requires exact metric equality for at least five matched
-full trials. It requires network access for pip, cleans up on exit, and does not
-write to the original checkout. It excludes ignored data, `.venv`, and `.env` and
-never uses `git clone`. No holdout evaluation is performed.
-For an offline install with an existing wheelhouse, set `PIP_NO_INDEX=1` and
-`PIP_FIND_LINKS=/path/to/wheels` when invoking the script. Inspect its exact,
-NUL-delimited copy inventory with `bash scripts/repro_clean.sh --list-files`.
-Ignored files are excluded even if they were previously tracked.
-`git check-ignore -v src/pp/data/__init__.py` should print nothing and exit 1:
-Git uses that status to indicate the package source is not ignored.
-
-## Layout
-
-- `src/pp/`: package, CLI, configuration, and hardware detection.
-- `config/`: research defaults.
-- `scripts/`: setup and offline/terms-gated research rerun.
-- `reports/`: generated aggregate CSV, Markdown and PNGs (parquet remains ignored).
-- `experiments/`: frozen specs, append-only registration/results and trial journal.
-- `tests/`: core math and offline data/leakage checks; synthetic JSON fixtures.
-- `docs/`: hardware, related work, roadmap, blockers, and checkpoints.
-- `data/`: ignored raw/derived/cache data; tracked storage guidance in `data/README.md`.
-- `prompt.md`: verbatim build prompt; original in `docs/BUILD_PROMPT.md`.
-
-## Data rules
-
-Check and document each source's terms before collection; respect robots.txt and
-rate limits. Do not collect, store, or train on Kalshi data without written consent
-or a licensed export; public benchmarks may only be used as their terms allow.
-Keep raw data immutable and rebuild derived tables with provenance/content hashes.
-Keep secrets out of git. All future execution is simulation or timestamped paper
-trading; never connect funded accounts. See `prompt.md` for the complete protocol.
-
-## Evaluation harness
-
-`pp.harness` provides copied as-of history, label-free prediction inputs, fresh
-models per walk-forward fold, paired whole-block bootstrap intervals, and Holm/BH
-adjustments. Training history uses labels resolved strictly before the fold starts;
-the minimum training count is by distinct contract, across all horizons.
-
-Holdout assignment uses the scheduled-close quantile across contracts.
-`lock_holdout` freezes IDs and their hash, dataset fingerprint, and timestamp;
-subsequent calls validate the existing lock. Attach the build manifest's SHA-256
-as `snapshots.attrs["dataset_manifest_hash"]` when loading a derived artifact.
-In-memory frames instead use a canonical, row-order-independent content hash.
-`holdout_frame` requires `i_really_mean_it=True` and consumes a single access
-attempt by exclusively creating `HOLDOUT_USED.json` beside the lock. The research
-holdout lock exists; its outcomes have not been accessed or evaluated.
-
-Bootstrap blocks use scheduled-close ISO week and cluster (when available), keeping
-all horizons of a contract together across snapshot weeks. Without close times,
-the latest snapshot per contract anchors the week.
-`assert_no_lookahead` perturbs future labels/features and checks earlier forecasts
-with absolute tolerance 1e-12. It temporarily mutates and restores the supplied
-frame to catch closures reading it; run this audit synchronously. The 15 deterministic offline factories enter the synthetic leakage test; optional external adapters have separate mock audits.
-F0 preserves market probabilities; F1 estimates cell bias; feature-logit models
-fit transformations only on resolved history. F7 projects synchronized ladders
-and ISO-date calendar spreads. Exclusive-book normalization requires ex-ante
-boolean `group_complete` and `neg_risk` or `is_mutually_exclusive` flags on every
-row, plus `group_expected_count` recorded ex ante. Each supplied synchronized
-group must contain exactly that many distinct, non-null contract IDs; incomplete
-books remain unchanged even after stale-price or as-of resolution filtering.
-Missing counts/flags disable normalization. Source adapters must establish the
-exhaustive count and historical availability before supplying this metadata;
-counts must never be inferred from resolved markets or surviving snapshots. Synthetic FLB detection
-and the efficient-market bootstrap control are engineering tests, not research
-performance evidence. `f1_pure` omits the market-logit blend but still uses price
-bands and a market-centered prior, so it is not a price-free reference.
-
-## Optional external forecasters (step 6)
-
-F2 has immutable replay, pinned versions and an atomic zero-default budget ledger.
-Live Jev requests remain blocked pending TypeSafe scope/terms clarification. F3
-provides optional shared-prefix Yes/No logits, history-only calibration and raw
-score caching (`pp f3-score --limit 100`). F4 reads timestamped NBA exports without
-modifying the related repo. See [model licenses and usage](docs/MODELS.md) and
-[blockers](docs/BLOCKED.md). Unknown model cutoffs flag all rows contaminated;
-no F2/F3 performance claim or live evaluation has been made.
-
-## Strategy and paper backtest (step 7)
-
-`pp.strategy.FullStrategyForecaster` defaults to F0, F1, `h_flb` and F7.
-It fits members on older history, fits stacking on the earlier part of the most
-recent three months, and fits calibration on the later part. Each boundary
-embargoes labels not yet resolved. Members are then refit on full admissible
-history; stacking is never refit on calibration rows. Insufficient separated
-history falls back to the market. `predict_with_se` returns probabilities and
-conditional bootstrap standard errors from 20 deterministic blend refits; it does
-not estimate member-training uncertainty. External members require explicit
-selection and remain subject to the existing availability and contamination gates.
-Unavailable members are logged and dropped. No-calibration, Hedge and each default
-non-market-member omission are registered and included in the leakage audit.
-
-`pp.backtest.run_backtest(preds, cfg)` consumes resolved prediction rows with
-`p_se`, `cluster_id` and `is_real_money`. It chooses one horizon (default 24h),
-allows one purchase per contract, funds simultaneous orders from available cash,
-and includes fees, half-spread, slippage and the finite dollar liquidity cap.
-Play-money rows cannot produce PnL; synthetic cash accounting is used only in tests.
-Clusters must come from ex-ante metadata via `cluster_contracts`. Existing stakes
-reserve cluster capacity until resolution. AEC updates on timestamp-aggregated
-unscaled shadow returns at resolution, including while actual exposure is zero.
-Outcomes never enter sizing. Equity carries open purchases at acquisition cost;
-maximum drawdown is in dollars and monthly statistics include zero-profit months.
-`write_paper_log` writes a CSV with a UTC run timestamp comment.
-
-`cost_sensitivity(preds, cfg)` reruns the 27 fee/spread/slippage combinations
-at 0.5x, 1x and 2x costs. Higher costs reduce
-fixed-fill returns but need not reduce realized strategy PnL: they can filter out
-losing trades or change subsequent bankroll and AEC decisions. This is an offline
-simulation layer; no research performance claim or locked-holdout run is made.
-
-## Pre-registered development experiments (step 8)
+## Verify generated results
 
 ```bash
-.venv/bin/pp build --synthetic
-.venv/bin/pp register --all
-.venv/bin/pp run-all --data synthetic
-.venv/bin/pp finalize --data synthetic --round r1-synthetic
+pp export-preds --data synthetic
+python -I scripts/verify_independent.py --data synthetic
+pp verify --data synthetic
 ```
 
-Registration is append-only; an identical spec hash and evaluation setting is a
-no-op. Changed settings require a new versioned spec. Repeated full trials remain in the cumulative
-Holm/BH family; they are never replaced. Editing a spec or evaluation settings
-requires explicit re-registration. The screen uses the first half of eligible
-monthly development folds; non-improving candidates with one-sided p > .5 are
-killed. Blocked optional models are journaled, with no paid calls or downloads.
-`pp run ID --data synthetic --stage full` also requires registration and refuses
-previously killed candidates on the same data. The parent journals worker results
-in spec order; `--workers N` controls the process pool (physical cores by default).
+Exports include model identities, forecast keys, block IDs and trial settings. The independent verifier uses standard-library code to recompute point scores and bootstrap comparisons. It checks point metrics within 1e-9; bootstrap endpoints and one-sided probabilities have wider sampling tolerances.
 
-`finalize` corrects all full trials ever logged for the dataset, including earlier
-rounds, repeated attempts, and the new survivor combination. Unavailable/failed
-full attempts count conservatively at p=1. It freezes base experts with Holm p <
-.10 in a new spec before running their blend; selection on development data is
-exploratory. Results are explicitly **DEV walk-forward, holdout untouched**.
-`experiments/HOLDOUT_LOCK.json` freezes synthetic holdout contracts; other sources
-use source-specific lock subdirectories. No experiment runner calls holdout access.
-Dataset identity is checked against the build manifest and parquet content hash.
-Predictions include row losses, Brier errors and aggregate ECE in the trial;
-ECE is a binned statistic, not a per-row loss. Immutable per-attempt prediction
-archives accompany the latest `{id}_{data}.parquet` convenience file.
+`scripts/repro_clean.sh` copies the publishable file inventory into a temporary directory, installs dependencies and reruns the synthetic experiments. Its exact-comparison mode requires an existing local trial journal with matching full trials; that journal is not distributed. To check a public checkout without it, run the test suite and `python -m pp.demo`.
 
-New as-of features are market-age × logit, tail-logit curvature × log time to close,
-and last-observed-price age × logit. Sources still need historically audited
-metadata before research claims. Synthetic paths quote hourly at the snapshot, so
-price staleness is identically zero in the default sanity dataset. Real-data runs
-remain blocked by the documented collection/provenance constraints; synthetic
-passes do not establish a trading edge or profitability.
+```bash
+bash scripts/repro_clean.sh --list-files
+```
 
-## Adding a forecaster or hypothesis
+## Add a forecaster
 
-Implement `fit(history)` and `predict(current)` under `src/pp/forecasters/`, then
-add a zero-argument factory to `REGISTRY`. Use only the as-of feature/metadata
-allow-list; history contains only labels resolved strictly before the fold. New
-offline registry members automatically enter the no-lookahead audit. External
-models need availability, contamination, license, cache and budget safeguards.
+Implement `fit(history)` and `predict(current)` under `src/pp/forecasters/` and register a zero-argument factory. Fresh models are fitted for each chronological fold. Current inputs exclude outcomes, resolution times and post-event diagnostics.
 
-Copy an `experiments/specs/*.toml` template with a new ID and explicit hypothesis,
-features, dataset, horizons, metric and supported pass/screen thresholds. Register
-before execution with `pp register path/to/spec.toml`, then `pp run ID --data X`
-or `pp run-all --data X`. Editing a spec requires registering its new hash. Run
-`pp finalize --data X --round UNIQUE_NAME` to journal cumulative verdicts and
-`pp report --data X` to update the evidence. Never call holdout access during DEV.
+A new specification should identify its inputs, data availability assumptions, forecast horizon, baseline, metric, costs and selection rule. Register it before inspecting evaluation outcomes. Offline registered models enter the no-lookahead test automatically; external adapters also need version, cache, cutoff and budget controls.
 
-## Current blockers
+## Local archives
 
-Jev needs user-supplied permitted access, pinned version and budget plus TypeSafe
-scope/terms clarification; paid use defaults to zero. Local weights/cutoff provenance
-and timestamped NBA exports are unavailable. Real-market data acquisition and
-historical metadata availability remain blocked. No same-row Jev/local/full
-comparison or holdout result exists; no real-market edge is established. Ranked
-follow-ups are in [NEXT_EXPERIMENTS.md](docs/NEXT_EXPERIMENTS.md).
+Raw response bytes live under `data/raw/`, with source URLs, request parameters, fetch times and SHA-256 sidecars. Derived snapshots and trial prediction archives are also local. Readers verify response hashes before use.
 
-The offline [leakage audit](docs/LEAKAGE_AUDIT.md) inventories every feature and
-registered forecaster, with covering tests and remaining provenance limitations.
-The [final checkpoint](docs/CHECKPOINTS.md) records the unmet success rule and
-required user inputs, including writable git metadata or a user-created commit.
+Historical scripts in `scripts/kalshi_*` have different input requirements. The [nested-threshold study](research/CASE_STUDY.md) documents one complete path, including its missing execution evidence. Other scoped experiments are described in [strategy evaluation notes](KALSHI_STRATEGY_EVALUATION.md) and [weather replication](WEATHER_REPLICATION.md).
+
+The experiment runner's final holdout is contract-level and single-use. Neither the demo nor the development runner opens it. Historical exploratory studies are separate from that lock and should not be described as held-out confirmation.
+
+## Optional adapters
+
+Paid calls default to a zero budget. Jev transport, local model cutoffs and timestamped sports exports have additional restrictions; see [models](MODELS.md) and [adapter limitations](BLOCKED.md). Optional model or data access is not needed for the default examples.

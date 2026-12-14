@@ -1,114 +1,98 @@
-# Prediction Market Research Lab
+# prediction-backtest
 
-[![Tests](https://github.com/V-Juneja/prediction-port/actions/workflows/tests.yml/badge.svg)](https://github.com/V-Juneja/prediction-port/actions/workflows/tests.yml)
+[![Tests](https://github.com/V-Juneja/prediction-backtest/actions/workflows/tests.yml/badge.svg)](https://github.com/V-Juneja/prediction-backtest/actions/workflows/tests.yml)
 
-**A Python research platform for contract-level forecasting, chronological model evaluation, and execution-aware strategy testing.**
+A Python backtesting engine for binary prediction-market contracts. It handles cash reservations, event exposure limits, multi-leg positions, fees and settlement accounting. Forecast evaluation and order-book scenarios are separate modules.
 
-The research question: **does an apparent edge survive information timing, transaction costs, and incomplete execution?**
+## Install
 
-Price signals, simulated fills and verified executions are treated as separate evidence levels. The forecasting harness and historical case study document the assumptions needed at each level.
-
-## Try it in a few minutes
-
-Python 3.11 or newer. No API keys, funded account, or private dataset required for the demo.
+Requires Python 3.11 or newer.
 
 ```bash
-git clone https://github.com/V-Juneja/prediction-port.git
-cd prediction-port
+git clone https://github.com/V-Juneja/prediction-backtest.git
+cd prediction-backtest
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[dev]'
-python -m pp.demo
+```
+
+## Replay a position
+
+```python
+from pp.research.replay import Leg, Order, simulate
+
+# Hypothetical prices and settlement values, supplied by the caller.
+order = Order(
+    strategy="threshold_pair",
+    event="example_event",
+    entered=1,
+    exited=2,
+    legs=(Leg("lower", "yes", 0.45, 1), Leg("higher", "no", 0.50, 0)),
+)
+summary, trades = simulate(
+    [order], bankroll=10_000, event_cap=100, contracts=100, slippage=0.01
+)
+```
+
+`simulate` reserves cash until exit, caps shared event exposure and recomputes fees at the filled integer size. It assumes the supplied prices fill. For forecast-based strategies, `pp.backtest.run_backtest` also supports fractional Kelly sizing, cluster limits and exposure control.
+
+`pp.research.execution.sequential_fok` walks supplied order books at each leg's assumed arrival time. A later leg can fail after an earlier one fills. The example below shows that case:
+
+```bash
 python examples/execution_risk.py
-python -m pytest -q
 ```
 
-The demo fits three forecasting baselines through the same expanding-window harness, scores their common chronological test rows, and writes predictions, metrics, and a calibration chart to `reports/research/demo/`. The data are **synthetic**: the run demonstrates the evaluation pipeline, not real-market outperformance. A frozen example is shown below; use a separate output directory to compare reruns.
+These are accounting and depth scenarios. Actual execution requires order acknowledgements and fill records; candle data cannot supply those.
+
+## Forecast evaluation
 
 ```bash
-python -m pp.demo --seed 42 --contracts 600 --bootstrap 500 --output /tmp/prediction-demo
+python -m pp.demo --seed 42 --contracts 600 --bootstrap 500
 ```
 
-![Synthetic forecasting calibration and log loss](reports/research/demo/calibration.png)
+The offline demo fits a market baseline, cell-level shrinkage model and logistic recalibration model in expanding monthly folds. Training uses outcomes resolved before each fold. It writes matched predictions, Brier scores, log loss, paired block-bootstrap intervals and a calibration plot to `reports/research/demo/`.
 
-## What is implemented
+The inputs are synthetic. This run checks the evaluation code and does not measure real-market returns.
 
-| Component | Implementation |
-| --- | --- |
-| Contract data | Typed/validated market and price tables; binary outcomes; as-of joins and fixed feature allow-list |
-| Provenance | Immutable compressed API records, timestamps, source URLs and SHA-256 sidecars |
-| Forecasting | Market baseline, Beta-Binomial cell shrinkage, logistic recalibration, optional ensemble and external adapters |
-| Evaluation | Fresh models per chronological fold; labels resolved strictly before training cutoff; log loss, Brier score and reliability curves |
-| Uncertainty | Paired whole-block bootstrap, multiple-comparison utilities, explicit single-use holdout controls |
-| Portfolio replay | Cash reservations, event exposure caps, equal-unit multi-leg bundles, fee rounding and slippage sensitivity |
-| Execution scenarios | Per-leg fill-or-kill depth walking, stale/future-book rejection and explicit unhedged-leg outcomes |
+![Synthetic calibration and log loss](reports/research/demo/calibration.png)
 
-## Real-data case study: nested thresholds
+## Historical example
 
-For two otherwise matching thresholds `L < H`, buying **YES above L + NO above H** pays at least $1 under the modeled common settlement scenarios. That is only useful if both legs can be acquired for less than $1 after costs.
+A local Kalshi archive was used to test lower-threshold YES plus higher-threshold NO pairs. With matching settlement rules, the pair pays at least $1; entry costs must be below that amount after fees.
 
-A bounded historical study found:
-
-| Sample | Eligible pair-time checks | Conditional replay P&L after modeled fees |
+| Sample | Eligible pair-time checks | Conditional P&L after modeled fees |
 | --- | ---: | ---: |
-| CPI hourly archive, 22 events | 41,741 | $0.28 |
-| CPI minute follow-up of hourly anomalies | 29 | $0.14 |
-| BTC minute sample, four settlement times | 5,868 | $0.00; no gross opportunities |
+| CPI hourly, 22 events | 41,741 | $0.28 |
+| CPI minute follow-up | 29 | $0.14 |
+| BTC minute, four settlement times | 5,868 | $0.00; no gross opportunities |
 
-The replay used a $10,000 bankroll, a $100/event cap, at most 100 pairs, and the first qualifying entry per event. The samples overlap and their profits must not be added. A one-cent-per-leg entry allowance eliminated every qualifying primary-sample entry. Historical series-specific fees were not authenticated; the standard taker formula with conservative cent rounding was assumed.
+The replay used $10,000 starting cash, a $100/event cap and at most 100 pairs. The CPI samples overlap. Adding one cent per leg removed every qualifying primary-sample entry. Fees use the standard taker formula with conservative cent rounding; historical series-specific schedules were not verified.
 
-**Verified two-leg fills: none demonstrated. Actual execution P&L and fill rate: unknown.** Candles do not establish simultaneous depth, queue position or order acknowledgements. The minute follow-up is adaptively selected, not independent validation. Raw exchange data are not redistributed here.
+The archive does not establish simultaneous two-leg fills. Realized trading profit and fill rate are unknown. The CPI minute follow-up was selected from hourly anomalies, rather than held out. Raw exchange data are excluded from the repo, so the historical counts require the local archive to reproduce.
 
-See the [case study](docs/research/CASE_STUDY.md), [compact evidence](reports/research/nested_threshold_summary.json), and [local-archive replay](scripts/kalshi_nested_threshold_replay.py).
+[Study details](docs/research/CASE_STUDY.md) · [Result summary](reports/research/nested_threshold_summary.json) · [Replay script](scripts/kalshi_nested_threshold_replay.py)
 
-## Why execution deserves its own test
+## Layout
 
-```mermaid
-flowchart LR
-    A[Contract rules and payoff relation] --> B[After-fee price signal]
-    B --> C{Contemporaneous book evidence?}
-    C -->|Missing| D[Fill feasibility unknown]
-    C -->|Available| E[Walk depth at each leg arrival]
-    E --> F{Both legs filled?}
-    F -->|No| G[Unhedged exposure; no guaranteed profit]
-    F -->|Yes| H[Conditional bundle accounting]
-    H --> I[Actual order and fill records needed for verification]
-```
+| Path | Contents |
+| --- | --- |
+| `src/pp/research/` | Cash-funded replay and sequential depth scenarios |
+| `src/pp/backtest.py` | Forecast-driven portfolio simulation |
+| `src/pp/data/` | Schemas, source adapters, as-of features and response hashes |
+| `src/pp/forecasters/` | Probability models and optional external adapters |
+| `src/pp/harness/` | Chronological folds, holdout controls, bootstrap and leakage checks |
+| `scripts/` | Collectors, scoped experiments and verification tools |
+| `experiments/specs/` | Experiment definitions |
+| `tests/` | Offline fixtures, accounting and temporal checks |
 
-`examples/execution_risk.py` holds the prices constant and changes only the second leg's available depth. One share less than required can leave the first leg exposed. The scenario model consumes supplied snapshots; it does not invent books from candles, estimate queue priority, or claim to reproduce actual matching-engine behavior.
+[Architecture](docs/research/ARCHITECTURE.md) · [Methodology](docs/research/METHODOLOGY.md) · [Data schema](docs/research/DATA_CONTRACT.md) · [Research commands](docs/RESEARCH_GUIDE.md)
 
-## Repository map
-
-```text
-src/pp/
-  data/          schemas, source adapters, as-of features and provenance
-  forecasters/   probability models and optional external interfaces
-  harness/       time-safe folds, leakage tests, bootstrap and holdout controls
-  research/      cash-funded replay and sequential depth scenarios
-  demo.py        portable, deterministic forecasting experiment
-scripts/         research collectors, scoped replays and verification tools
-tests/           offline unit, integration, temporal and accounting checks
-examples/        minimal execution-risk walkthrough
-reports/research/  small published demo and summarized historical evidence
-experiments/specs/  research specifications; historical working journals excluded
-docs/research/    architecture, methodology and data contract
-```
-
-Start with [architecture](docs/research/ARCHITECTURE.md), [methodology](docs/research/METHODOLOGY.md), [data contract](docs/research/DATA_CONTRACT.md). The [research guide](docs/RESEARCH_GUIDE.md) preserves the earlier research workflow; collectors and extended historical experiments require separately available local archives and are not part of the credential-free demo.
-
-## Reproducibility and limits
-
-- Default tests exclude network and optional local-model integrations. CI runs from a clean checkout on Python 3.11 and 3.12.
-- The portable demo does not open the research holdout or use exchange outcomes. Seed, prediction hash, matched sample size and evaluation protocol are recorded in its metrics.
-- Historical case-study metrics are a summarized local-archive result, not independently reproducible from the public repo alone. The replay code is published; raw inputs require appropriate access and matching archived terms.
-- Fees are a sensitivity model, not an audited time-varying historical schedule. The replay engine assumes supplied bundles fill; the separate depth scenario module explicitly models leg failure.
-- There is no live order routing, verified profit claim, or assertion that a strategy is ready for funded deployment.
-
-## Development
+## Tests
 
 ```bash
 python -m pytest -q
-python -m ruff check src/pp/demo.py src/pp/research/execution.py tests/test_demo.py tests/test_execution_scenarios.py examples
 ```
 
-See [contributing](CONTRIBUTING.md) for the distinction between portable tests and local-archive research, and [data/source policy](docs/DATA_SOURCES.md) before collection. Code licensing is described in [LICENSE](LICENSE); third-party data and model terms remain separate.
+The default suite excludes network and optional local-model tests. GitHub Actions runs the suite and examples on Python 3.11 and 3.12.
+
+Collectors require their own data access and source checks. See [data sources](docs/DATA_SOURCES.md), [adapter limitations](docs/BLOCKED.md), and [contributing](CONTRIBUTING.md). Code is licensed under [MIT](LICENSE); external data retain their own terms.

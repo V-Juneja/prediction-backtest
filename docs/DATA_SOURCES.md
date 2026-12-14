@@ -114,7 +114,7 @@ constant because a free Gaussian logit random walk would not be an efficient
 terminal-outcome probability forecast: expit is nonlinear.
 Synthetic results are engineering checks, never evidence of a real trading edge.
 
-## Step 6 NBA bridge — no collection or redistribution
+## NBA export bridge
 
 Read-only provenance source: `~/sports-analysis/data/SOURCES.md` and
 `src/nba_model.py`. SportsDataverse hoopR code is MIT; its underlying ESPN/NBA

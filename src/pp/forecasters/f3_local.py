@@ -39,7 +39,7 @@ class LocalDecisionModel:
             import torch
             from transformers import AutoModelForCausalLM, AutoTokenizer
         except ImportError:
-            raise ForecasterUnavailable("Install prediction-portfolio[local] for F3") from None
+            raise ForecasterUnavailable("Install prediction-backtest[local] for F3") from None
         if batch_size < 1:
             raise ValueError("batch_size must be positive")
         self.torch = torch

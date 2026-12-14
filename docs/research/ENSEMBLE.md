@@ -1,8 +1,8 @@
-# Prediction Portfolio — research strategy pitch
+# Forecast ensemble
 
-**Status: DEV walk-forward; holdout untouched. The success stopping rule is NOT met.**
+The ensemble was evaluated on synthetic development data. No final holdout result is reported.
 
-Prediction Portfolio tests whether several imperfect forecasters can improve on
+The ensemble tests whether several imperfect forecasters can improve on
 the de-vigged market probability for binary contracts. It combines independent
 forecasts in log-odds space, fits weights only on earlier resolved questions, then
 calibrates on a separate later historical window. The default ensemble uses the
@@ -13,8 +13,7 @@ optional members with explicit availability and provenance gates.
 The proposed edge comes from systematic probability errors: overpaying for remote
 outcomes, underpricing favorites, delayed information absorption and incoherent
 related prices. These are testable mechanisms, not established market anomalies
-in this dataset. A calibrated blend should capture complementary errors while
-avoiding excessive confidence in any single model.
+in this dataset. The tests compare the blend with each baseline on the same rows.
 
 Positions use fractional Kelly after fees, spread and slippage, with minimum net
 edge, probability uncertainty shrinkage, finite liquidity and per-contract caps.
@@ -23,7 +22,7 @@ Control updates on resolved shadow returns and reduces exposure when the
 strategy's own edge weakens. Trading remains simulation or timestamped paper
 accounting; funded accounts are never connected.
 
-Every hypothesis is pre-registered. Monthly walk-forward fits use only labels
+Experiment specifications are registered before execution. Monthly walk-forward fits use only labels
 resolved before each fold; counterfactual tests perturb future information to
 audit leakage. The primary comparison is paired log-loss difference against the
 market, with scheduled-close-week bootstrap intervals and cumulative Holm
@@ -33,7 +32,7 @@ costed accounting complement the primary metric. A frozen contract-level final
 holdout is reserved for one confirmation evaluation after development selection.
 
 Current evidence is **synthetic DEV walk-forward only**, from the generated
-[benchmark](reports/synthetic/benchmark.md). The market's log loss on the longest
+[benchmark](../../reports/synthetic/benchmark.md). The market's log loss on the longest
 reported development sample is **0.567085**. Momentum's full development log loss
 is **0.556406**, a difference of **-0.010679**, with paired interval
 **[-0.018670, -0.003380]**.
@@ -51,10 +50,7 @@ archives now preserve bootstrap probability standard errors. All five model
 ablations have paired DEV comparisons in the generated report; cash-risk ablations
 remain BLOCKED without eligible real-market observations.
 
-Principal risks are data leakage, historical metadata revisions, correlated
-contracts, resolution ambiguity, non-executable prices, model contamination and
-overfitting through repeated selection. Permitted real-market history and the
-missing decision-model benchmarks are the highest-value next inputs. A fund-facing
-success claim requires the full strategy to beat both market and Jev on the single
-locked holdout, survive multiplicity correction and deliver positive simulated
-profit after realistic costs across most periods. None is proven today.
+Risks include data leakage, revised metadata, correlated contracts, ambiguous
+settlement rules, non-executable prices and repeated model selection. A later
+confirmation sample would need fixed models, verified inputs and costs, and
+execution evidence. The development results above do not establish those conditions.

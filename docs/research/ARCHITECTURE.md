@@ -1,6 +1,6 @@
 # Architecture
 
-The platform separates probability estimation, portfolio accounting and execution evidence. None of these layers may silently substitute for another.
+Forecasting, cash accounting and execution scenarios use separate interfaces. A probability estimate does not establish an available trading price.
 
 ```mermaid
 flowchart TD
@@ -28,8 +28,8 @@ flowchart TD
 - `pp.research.replay` reserves acquisition cash and event capacity until exit. Supplied entry prices are hypotheses, not inferred fills.
 - `pp.research.execution` evaluates displayed-depth scenarios for sequential per-leg FOK orders, returning unhedged exposure when a later leg fails.
 
-## Tradeoffs
+## Scope
 
-The research scripts remain explicit and scoped rather than presenting all strategies as interchangeable plug-ins. Weather, economic releases and sports require different temporal inputs and payoff rules. A common simulator helps accounting consistency but cannot establish a common information set or liquidity model.
+Weather, economic releases and sports scripts define their own temporal inputs and payoff rules. They share accounting code; their information sets and liquidity assumptions still require separate checks.
 
-The public demo deliberately uses synthetic inputs so it runs without exchange credentials or redistribution of exchange data. The historical case study is presented separately, with its missing evidence recorded rather than replaced by artificial depth.
+The demo uses synthetic inputs and runs without exchange credentials. The historical study requires a separate raw archive; its missing depth and fill records are listed in the result summary.

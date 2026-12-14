@@ -1,10 +1,6 @@
-# Models
+# Models and external adapters
 
-Reviewed 2026-11-29. No paid calls, weight downloads, or fine-tuning performed.
-Hardware sizing remains Apple M4, 16 GiB unified RAM (docs/HARDWARE.md).
-STRATEGY.md is absent in the inherited scaffold; its pitch belongs to step 9.
-A read-only search of `/Users/vj/*/README*` found no TypeSafe/Jev documentation.
-No environment files, credentials, or unrelated private documents were searched.
+The external-model review below dates to November 29, 2026. Optional adapters are separate from the default backtest and synthetic demo.
 
 | Model | License / parameters | Training cutoff | Use |
 | --- | --- | --- | --- |
@@ -53,7 +49,7 @@ Both registered variants include question, rules and as-of date. Only
 `f2_jev_with_price` includes price. Missing setup/budget produces a blocked
 walk-forward result (`result.attrs['status'] == 'blocked'`), discarding partial
 predictions so an incomplete cohort cannot masquerade as a complete experiment.
-No experiment runner exists yet; step 8 must persist this status in its registry.
+The experiment runner records that blocked status.
 
 ## F3: optional logit readout
 
@@ -63,13 +59,13 @@ which **does not establish an exact training cutoff**. Unknown cutoffs flag ever
 row contaminated. `contamination_flags` also flags missing creation times and
 creation at/before a known cutoff. Future cutoff entries require source evidence.
 F2 likewise has no known cutoff; the harness emits `contaminated=True` for it.
-Step 9 must show all-row and uncontaminated-only F2/F3 metrics separately; claims
+Reports must separate all-row and uncontaminated-only F2/F3 metrics; claims
 must use the latter. Currently no uncontaminated F2/F3 cohort can be established.
-No holdout has been consumed or scored in this step.
+These adapter tests do not evaluate the final holdout.
 
 Use `pip install -e '.[local]'` to opt in. Libraries load only when constructing
 LocalDecisionModel, never at package import. Auto device prefers CUDA, then MPS,
-then CPU; fp16 on accelerators, fp32 on CPU. The M4/16 GiB default is 0.49B and
+then CPU; fp16 on accelerators, fp32 on CPU. The small-model configuration uses 0.49B parameters and
 batch size 4: about 0.98 GB fp16 weights (1.96 GB fp32), leaving room for runtime
 and KV state. Context overflow raises; there is no silent truncation. Large
 contexts can still require smaller batches. No CPU model-worker duplication.

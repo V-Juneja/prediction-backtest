@@ -1,9 +1,13 @@
+import tomllib
+from pathlib import Path
+
 import pp
 from pp.hardware import detect
 
 
 def test_version():
-    assert pp.__version__ == "0.1.0"
+    project = tomllib.loads((Path(__file__).parents[1] / "pyproject.toml").read_text())
+    assert pp.__version__ == project["project"]["version"]
 
 
 def test_hardware():
