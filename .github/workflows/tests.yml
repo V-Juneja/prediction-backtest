@@ -19,6 +19,6 @@ jobs:
           cache: pip
       - run: python -m pip install -e '.[dev]' ruff
       - run: python -m pytest -q
-      - run: python -m ruff check src/pp/demo.py src/pp/research/execution.py tests/test_portfolio_demo.py tests/test_execution_scenarios.py examples
-      - run: python -m pp.demo --output /tmp/portfolio-demo
+      - run: python -m ruff check src/pp/demo.py src/pp/research/execution.py tests/test_demo.py tests/test_execution_scenarios.py examples
+      - run: python -m pp.demo --output /tmp/research-demo
       - run: python examples/execution_risk.py
